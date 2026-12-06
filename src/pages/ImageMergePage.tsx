@@ -449,9 +449,9 @@ export default function ImageMergePage() {
       <section className="relative min-h-[500px] pt-7 pb-14">
         <div className="relative mx-auto flex max-w-[82rem] flex-col px-6">
           <div className="mb-8 text-center">
-            <h2 className="text-2xl font-bold tracking-tighter text-slate-900 md:text-3xl">
+            <h1 className="text-2xl font-bold tracking-tighter text-slate-900 md:text-3xl">
               {copy.title}
-            </h2>
+            </h1>
             <p className="mt-2 text-base font-medium text-slate-500">
               {copy.subtitle}
             </p>

@@ -199,9 +199,9 @@ export default function CompressorPage() {
       <section className="relative min-h-[500px] border-b border-slate-200 bg-[#f9fafc] pt-7 pb-14">
         <div className="relative mx-auto max-w-[82rem] px-6 flex flex-col items-center">
           <div className="text-center mb-8">
-            <h2 className="font-bold tracking-tighter text-slate-900 text-2xl md:text-3xl">
+            <h1 className="font-bold tracking-tighter text-slate-900 text-2xl md:text-3xl">
               {copy.compressor.heroTitle}
-            </h2>
+            </h1>
             <p className="text-slate-500 font-medium mt-2 text-base">
               {copy.compressor.heroSubtitle}
             </p>
@@ -217,13 +217,13 @@ export default function CompressorPage() {
           <div className="mx-auto max-w-[82rem] px-6">
             <section className="mb-24">
               <div className="mb-16 text-center">
-                <h1 className="mb-3 text-4xl font-medium tracking-tight text-on-surface md:text-5xl">
+                <h2 className="mb-3 text-4xl font-medium tracking-tight text-on-surface md:text-5xl">
                   {copy.hero.title.split('\n').map((line, index) => (
                     <span key={`${line}-${index}`} className="block">
                       {line}
                     </span>
                   ))}
-                </h1>
+                </h2>
                 <p className="text-lg text-on-surface-variant">
                   {copy.hero.subtitle}
                 </p>

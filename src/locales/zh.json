@@ -1,46 +1,28 @@
 {
   "info": {
     "about": {
-      "title": "关于我们",
-      "intro": "BEST4IMG 是一套注重速度、隐私与易用性的免费图片工具。我们希望常见的图片处理不必依赖复杂软件，也不必先把私人照片上传到远端服务器。",
+      "title": "关于 BEST4IMG",
+      "intro": "BEST4IMG 是一套免费、注重隐私的浏览器本地图片处理工具集，服务于内容创作者、前端开发者和日常办公用户。",
       "sections": [
         {
-          "title": "我们在做什么",
+          "title": "我们提供什么",
           "paragraphs": [
-            "网站提供图片压缩、尺寸调整、裁切、格式转换、水印、GIF 与创意效果等工具。大多数处理直接使用浏览器的 Canvas、WebAssembly 和 Worker 能力完成。"
+            "我们在一个简洁的工作台内提供图片压缩、尺寸调整、裁剪、格式转换、HEIC 转码、水印添加、GIF 动图编辑以及像素化/故障风等实用工具。",
+            "所有工具都围绕真实发布场景设计，例如优化网页图片体积以提升加载速度、整理电商商品图、或快速制作头像与证件照，无需安装大型桌面软件。"
           ]
         },
         {
-          "title": "本地优先",
+          "title": "本地优先的 WebAssembly 架构",
           "paragraphs": [
-            "选择图片后，处理工作通常发生在当前设备中。图片不会为了完成这些工具操作而主动上传到我们的服务器。关闭或刷新页面后，浏览器内为本次操作创建的临时预览也会失效。"
+            "BEST4IMG 的核心处理逻辑基于 HTML5 Canvas、OffscreenCanvas、Web Workers 以及 mozjpeg、libimagequant、oxipng、heic2any 等 WebAssembly 编解码器，直接在你的设备本地运行。",
+            "图片运算在浏览器标签页内完成，不会为了执行常规压缩、裁剪或格式转换而把原图上传到远程服务器。"
           ]
         },
         {
-          "title": "产品原则",
+          "title": "实用指南与联系渠道",
           "paragraphs": [
-            "我们优先提供清晰的操作、可预期的结果和合理的性能。新功能只有在适合本地运行、对用户确实有帮助时才会加入。"
-          ]
-        },
-        {
-          "title": "为日常图片工作而做",
-          "paragraphs": [
-            "一张头像需要裁成圆形，一组商品图需要统一尺寸，一张截图需要缩小体积，几张照片需要合成动图。这些事情看似简单，却常常要打开不同的软件，重复寻找导出选项。BEST4IMG 希望把这些常用动作放在一个熟悉的地方。",
-            "你可以按当前任务选择工具：发布前压缩与转换，排版前调整与裁切，分享前添加水印，也可以用像素画和故障效果探索不同的视觉表达。每个工具都尽量围绕一个明确的结果展开。"
-          ]
-        },
-        {
-          "title": "质量与效率之间，保留选择",
-          "paragraphs": [
-            "更小的文件不一定意味着更好的结果。照片、截图、透明图和动图各有不同的特点，适合的输出格式也不同。我们根据工具提供适当的选项，并让你在下载前检查尺寸、透明区域和视觉效果。",
-            "本地处理也会占用设备的内存和运算资源。大尺寸图片、长动图或大量文件可能需要更久。分批处理、保留原图、及时下载结果，能让日常工作更可靠。"
-          ]
-        },
-        {
-          "title": "持续改进",
-          "paragraphs": [
-            "不同浏览器、图片格式和设备性能可能带来差异。我们持续改进兼容性、压缩质量与操作体验，关注真实任务中的细节：输入是否顺手、预览是否清楚、结果是否符合预期。",
-            "我们使用开源图像处理组件完成部分编码与解码工作。它们帮助浏览器承担更多原本需要桌面软件的任务，各组件的权利与许可仍属于对应作者。"
+            "除了在线工具，我们还提供图片格式对比、压缩原理和尺寸规范等原创指南，帮助用户在导出前做出更合适的参数选择。",
+            "如果你有功能建议、问题反馈或合作需求，欢迎随时通过 support@best4img.com 联系我们。"
           ]
         }
       ]
@@ -105,59 +87,39 @@
     },
     "privacy": {
       "title": "隐私政策",
-      "intro": "BEST4IMG 采用本地优先的图片处理方式。下面说明网站在你使用工具时如何对待图片和必要的技术信息。",
-      "updated": "更新日期：2026年9月5日",
+      "intro": "BEST4IMG 采用本地优先架构处理图片。本政策说明网站如何处理你的图片文件、浏览器本地存储、Cookie 以及第三方广告服务。",
+      "updated": "最后更新：2026年12月6日",
       "sections": [
         {
-          "title": "图片如何处理",
+          "title": "本地图片处理",
           "paragraphs": [
-            "你选择的图片通常只在当前浏览器标签页中读取和处理。我们不会为了执行压缩、裁切、转换等操作而主动把图片内容上传到服务器。"
+            "你在工具中选择的图片会通过 Canvas、Web Workers 和 WebAssembly 直接在当前浏览器标签页内读取并处理，不会上传到 BEST4IMG 服务器，也不会在服务器端保存你的图片内容。"
           ]
         },
         {
-          "title": "浏览器中的临时数据",
+          "title": "浏览器临时数据与偏好设置",
           "paragraphs": [
-            "网站可能在内存中创建图片预览、处理结果和临时对象地址，并使用本地存储记住语言等必要偏好。这些数据由你的浏览器管理，刷新、关闭页面或清理网站数据后可能消失。"
+            "网站会在内存中创建临时的预览与下载链接（Object URL），并在 localStorage 中保存界面语言等基础偏好。关闭标签页或清除浏览器站点数据即可移除这些临时数据。"
           ]
         },
         {
-          "title": "语言偏好与下载文件",
+          "title": "Google AdSense 与第三方广告 Cookie",
           "paragraphs": [
-            "当你切换语言时，网站会将所选语言保存到浏览器的本地存储，方便下次访问时恢复。此设置不需要包含你的姓名、邮箱或图片内容，你可以在浏览器设置中清除它。",
-            "下载的图片与 ZIP 文件由浏览器保存到你指定的位置。关闭页面或清除本站数据不会自动删除这些下载文件，也不会删除你原来选择的图片。"
+            "BEST4IMG 使用 Google AdSense 展示广告以维持工具免费运营。包括 Google 在内的第三方供应商会使用 Cookie，根据用户此前对本网站或其他网站的访问记录来投放广告。",
+            "Google 使用广告 Cookie 可使其及合作伙伴根据你对 BEST4IMG 和/或互联网上其他网站的访问情况向你展示广告。",
+            "你可以随时访问 Google 广告设置（https://adssettings.google.com）停用个性化广告，或访问 www.aboutads.info/choices 管理第三方广告 Cookie。"
           ]
         },
         {
-          "title": "基础技术信息",
+          "title": "服务器访问日志与安全",
           "paragraphs": [
-            "网站托管服务可能记录访问时间、请求地址、浏览器类型、网络地址和错误日志等基础信息，用于安全、稳定性和故障排查。这些记录不包含你在本地处理的图片内容。"
+            "托管与 CDN 基础设施可能会记录标准的网络请求信息（如访问时间、请求路径、浏览器类型、IP 地址与错误日志），用于安全防护与服务稳定性维护。这些日志不包含你在本地处理的图片内容。"
           ]
         },
         {
-          "title": "字体、程序资源与外部链接",
+          "title": "隐私相关联系",
           "paragraphs": [
-            "当前页面使用 Google Fonts 提供的字体与图标。加载这些资源时，浏览器会向第三方域名发起请求，对方可能接收网络地址、浏览器信息等连接所需的技术数据；这些字体请求不需要发送你选择的图片。",
-            "图片编码组件等程序资源也需要加载到浏览器中，部分工具会在使用时再加载资源。因此，本地图片处理不等于网站完全不发生网络请求。外部网站对其自身的数据处理负责。"
-          ]
-        },
-        {
-          "title": "图片中的个人信息",
-          "paragraphs": [
-            "照片可能包含人脸、住址、证件内容，或拍摄时间与位置等元数据。处理在本地完成，并不意味着下载结果已经去除了所有敏感信息。请在分享前自行核对可见内容及文件信息。",
-            "在共享设备上使用工具时，还应关注下载目录、浏览器扩展和设备本身的访问权限。本政策说明本站的处理方式，无法控制设备上其他软件的行为。"
-          ]
-        },
-        {
-          "title": "政策范围与更新",
-          "paragraphs": [
-            "本政策适用于 BEST4IMG 当前提供的图片工具。服务器访问日志的实际保留期限取决于部署与托管配置，本页面不承诺未经核实的统一保存期限。",
-            "如果未来增加账号、统计分析或需要服务器处理的功能，应在上线时同步说明相应的数据用途与选择方式。重要变化会反映在本页面的更新日期中。"
-          ]
-        },
-        {
-          "title": "你的选择",
-          "paragraphs": [
-            "你可以随时停止处理、关闭页面，或通过浏览器设置清除本站保存的本地数据。请勿在不信任的共享设备上保留敏感图片的下载结果。"
+            "如对本隐私政策有任何疑问，请发送邮件至 support@best4img.com 与我们联系。"
           ]
         }
       ]
@@ -215,10 +177,53 @@
             "保留原始文件",
             "工具不提供文件备份"
           ]
+        ],
+        "contact": [
+          [
+            "mail",
+            "邮箱联系",
+            "发送邮件至 support@best4img.com 直接联系我们"
+          ],
+          [
+            "bug_report",
+            "问题反馈",
+            "附上浏览器与格式信息可帮助更快定位"
+          ],
+          [
+            "schedule",
+            "回复时间",
+            "通常在 1–3 个工作日内回复"
+          ]
         ]
       },
       "tagline": "让图片处理，回到简单。",
       "explore": "浏览图片工具"
+    },
+    "contact": {
+      "title": "联系我们",
+      "intro": "如果你在使用过程中遇到问题、有新功能建议，或有隐私与合作方面的咨询，欢迎随时与我们取得联系。",
+      "updated": "联系邮箱：support@best4img.com",
+      "sections": [
+        {
+          "title": "问题反馈与技术支持",
+          "paragraphs": [
+            "如果某个工具出现异常或特定图片无法正常处理，请发送邮件至 support@best4img.com，并附上你的浏览器版本、设备类型以及问题现象说明（无需发送私人原图）。",
+            "我们通常会在 1 至 3 个工作日内查看并回复邮件。"
+          ]
+        },
+        {
+          "title": "功能建议与格式需求",
+          "paragraphs": [
+            "如果你希望新增特定的尺寸预设、导出格式或批量处理选项，欢迎把你的使用场景告诉我们，帮助我们持续打磨工具体验。"
+          ]
+        },
+        {
+          "title": "隐私、版权与商务咨询",
+          "paragraphs": [
+            "关于隐私政策、服务条款、版权声明或广告合作的任何问题，也请直接致信 support@best4img.com。"
+          ]
+        }
+      ]
     }
   },
   "site": {
@@ -1338,7 +1343,9 @@
       "crop": "裁剪图片",
       "convert": "格式转换",
       "gif": "动图合成",
-      "all": "全部工具"
+      "all": "全部工具",
+      "guides": "使用指南",
+      "contact": "联系我们"
     },
     "tools": [
       "旋转/翻转",
@@ -1368,5 +1375,367 @@
     "forward": "正序",
     "reverse": "倒序",
     "pingPong": "往返"
+  },
+  "seoPages": {
+    "home": {
+      "title": "BEST4IMG | 免费本地图片处理工具箱",
+      "description": "在浏览器本地完成图片压缩、调整尺寸、裁剪、格式转换、加水印与 GIF 制作，无需上传原图。"
+    },
+    "compress": {
+      "title": "图片压缩工具 (JPG/PNG/WebP) | BEST4IMG",
+      "description": "基于 WebAssembly 在浏览器本地高效压缩 JPG、PNG 和 WebP 图片，兼顾画质与体积。"
+    },
+    "compress/svg": {
+      "title": "SVG 矢量图压缩优化 | BEST4IMG",
+      "description": "在浏览器本地精简并压缩 SVG 代码体积，保持矢量图形清晰锐利。"
+    },
+    "resize": {
+      "title": "在线调整图片尺寸 (像素/比例/GIF) | BEST4IMG",
+      "description": "支持按百分比、指定宽高或最长边批量调整 JPG、PNG、WebP 与 GIF 动图尺寸。"
+    },
+    "resize/by-percentage": {
+      "title": "按比例缩放图片 | BEST4IMG",
+      "description": "在浏览器本地按百分比等比缩放多张图片并一键打包下载。"
+    },
+    "resize/by-longest-side": {
+      "title": "按最长边调整图片尺寸 | BEST4IMG",
+      "description": "自动限制图片最大宽度或高度并保持原始宽高比，适合电商与网页发布。"
+    },
+    "resize/gif": {
+      "title": "GIF 动图调整尺寸 | BEST4IMG",
+      "description": "在浏览器本地调整 GIF 动图分辨率，同时保留完整帧动画与播放节奏。"
+    },
+    "crop": {
+      "title": "图片裁剪工具 | BEST4IMG",
+      "description": "支持自由裁剪与常用社交媒体比例预设，在浏览器本地快速裁切图片。"
+    },
+    "crop/gif": {
+      "title": "GIF 动图裁剪 | BEST4IMG",
+      "description": "在浏览器本地对 GIF 动图进行区域裁剪并保持流畅动画播放。"
+    },
+    "avatar-crop": {
+      "title": "圆形头像裁剪工具 | BEST4IMG",
+      "description": "在浏览器本地制作清晰圆形或圆角头像，适配各类社交平台与个人主页。"
+    },
+    "id-photo-crop": {
+      "title": "证件照尺寸裁剪辅助 | BEST4IMG",
+      "description": "按常见护照、签证与证件照比例辅助构图裁剪，全流程本地处理更安全。"
+    },
+    "rotate": {
+      "title": "图片旋转与翻转 | BEST4IMG",
+      "description": "支持批量旋转 90°/180°/270° 以及水平、垂直镜像翻转图片。"
+    },
+    "convert": {
+      "title": "图片格式转换 (JPG/PNG/WebP) | BEST4IMG",
+      "description": "在浏览器本地批量转换 JPG、PNG、WebP 图片格式并支持 ZIP 打包下载。"
+    },
+    "convert/image-to-jpg": {
+      "title": "图片转 JPG | BEST4IMG",
+      "description": "将 PNG、WebP 等图片批量转换为兼容性更好的 JPG 格式。"
+    },
+    "convert/image-to-png": {
+      "title": "图片转 PNG | BEST4IMG",
+      "description": "将 JPG、WebP 图片转换为支持透明通道的无损 PNG 格式。"
+    },
+    "convert-heic": {
+      "title": "HEIC 转 JPG / PNG | BEST4IMG",
+      "description": "在浏览器本地将苹果 iPhone HEIC/HEIF 照片转为通用 JPG 或 PNG，无需上传。"
+    },
+    "watermark": {
+      "title": "图片批量加水印 | BEST4IMG",
+      "description": "为图片添加自定义文字或 Logo 水印，支持透明度与平铺设置。"
+    },
+    "base64": {
+      "title": "图片与 Base64 互转 | BEST4IMG",
+      "description": "将图片编码为 Base64 Data URI，或将 Base64 字符串还原为可下载图片。"
+    },
+    "pixel-art": {
+      "title": "图片转像素画 | BEST4IMG",
+      "description": "将照片一键转为复古像素艺术风格，支持调色板与倍率缩放。"
+    },
+    "color-palette": {
+      "title": "图片主色调提取 (CSS / Tailwind) | BEST4IMG",
+      "description": "从图片中自动提取配色方案，一键导出 HEX、RGB、CSS 变量或 Tailwind 配置。"
+    },
+    "gif-compress": {
+      "title": "GIF 动图压缩 | BEST4IMG",
+      "description": "通过调节色彩数量、帧率与尺寸在浏览器本地减小 GIF 动图体积。"
+    },
+    "gif-trim": {
+      "title": "GIF 动图裁剪帧与调速 | BEST4IMG",
+      "description": "截取 GIF 指定帧范围、修改单帧延迟时间，或制作倒放与往返循环动图。"
+    },
+    "images-to-gif": {
+      "title": "多图合成 GIF 动图 | BEST4IMG",
+      "description": "将多张 JPG、PNG 或 WebP 图片合成为流畅的 GIF 动图，支持自定义帧间隔。"
+    },
+    "merge-images": {
+      "title": "图片拼接与合并 | BEST4IMG",
+      "description": "将多张图片横向、纵向或网格拼接成一张长图，支持间距与背景色设置。"
+    },
+    "glitch-image": {
+      "title": "故障风图片特效 | BEST4IMG",
+      "description": "在浏览器本地为照片添加 RGB 色差分离、扫描线与 VHS 故障艺术效果。"
+    },
+    "glitch-gif": {
+      "title": "故障风 GIF 动图生成 | BEST4IMG",
+      "description": "将静态图片一键合成为循环播放的故障艺术风格 GIF 动图。"
+    },
+    "about": {
+      "title": "关于我们 | BEST4IMG",
+      "description": "了解 BEST4IMG 如何基于 WebAssembly 打造安全、快速的浏览器本地图片工具集。"
+    },
+    "terms": {
+      "title": "服务条款 | BEST4IMG",
+      "description": "查看 BEST4IMG 浏览器本地图片处理工具的使用条款与责任说明。"
+    },
+    "privacy": {
+      "title": "隐私政策 | BEST4IMG",
+      "description": "了解 BEST4IMG 本地图片处理机制、浏览器存储以及 Google AdSense 广告 Cookie 说明。"
+    },
+    "contact": {
+      "title": "联系我们 | BEST4IMG",
+      "description": "通过 support@best4img.com 联系 BEST4IMG 团队，提交问题反馈、功能建议或合作咨询。"
+    },
+    "guides": {
+      "title": "图片优化与格式实用指南 | BEST4IMG",
+      "description": "深入浅出的图片压缩技巧、JPG/PNG/WebP 格式对比、HEIC 转换与动图优化教程。"
+    }
+  },
+  "guides": {
+    "eyebrow": "BEST4IMG 实用指南",
+    "title": "图片优化与格式实用教程",
+    "subtitle": "面向创作者与开发者的图片格式解析、压缩技巧与网页性能优化实战指南。",
+    "backToGuides": "返回全部指南",
+    "readGuide": "阅读全文",
+    "tryToolsTitle": "在 BEST4IMG 上试用相关工具",
+    "articles": [
+      {
+        "slug": "jpg-vs-png-vs-webp",
+        "category": "格式对比",
+        "readTime": "4 分钟阅读",
+        "title": "JPG、PNG 和 WebP 怎么选？一篇看懂三者差异与适用场景",
+        "summary": "从压缩原理、透明通道、浏览器兼容性与体积表现，帮你快速选对图片格式。",
+        "sections": [
+          {
+            "heading": "什么时候继续用 JPG",
+            "paragraphs": [
+              "JPG（JPEG）是有损压缩格式，非常擅长处理色彩过渡丰富的摄影照片、风景和人像。一张 1200 万像素的照片通常可以从 5 MB 压缩到 300 KB 以内，肉眼几乎看不出差异。",
+              "但它不支持透明背景，且在低画质下保存文字或界面截图时容易出现边缘杂色。"
+            ]
+          },
+          {
+            "heading": "什么时候必须用 PNG",
+            "paragraphs": [
+              "PNG 支持无损压缩与完整的 Alpha 透明通道，非常适合 Logo、图标、软件截图和需要透明背景的设计素材。",
+              "未优化的 24/32 位 PNG 体积偏大，但通过类似 BEST4IMG 内置的 libimagequant 调色板量化压缩，往往能直接减重 60%–75%。"
+            ]
+          },
+          {
+            "heading": "为什么现代网站首选 WebP",
+            "paragraphs": [
+              "WebP 同时支持有损、无损压缩以及透明背景。实测中有损 WebP 通常比同画质 JPG 小 25%–35%，如今主流浏览器均已原生支持。"
+            ]
+          }
+        ],
+        "relatedTools": [
+          {
+            "label": "格式转换",
+            "href": "convert"
+          },
+          {
+            "label": "图片压缩",
+            "href": "compress"
+          }
+        ]
+      },
+      {
+        "slug": "compress-images-for-core-web-vitals",
+        "category": "性能优化",
+        "readTime": "5 分钟阅读",
+        "title": "如何科学压缩网页图片，提升加载速度与 Core Web Vitals",
+        "summary": "结合尺寸缩放、格式选择与本地压缩三步法，显著改善页面首屏加载（LCP）。",
+        "sections": [
+          {
+            "heading": "第一步：先缩放尺寸，再做压缩",
+            "paragraphs": [
+              "很多博客或独立站把 4000px 宽的相机原图直接放进 800px 宽的文章容器里，白白浪费大量流量。先缩放到显示宽度的 1× 到 2×（例如 1600px），效果远胜单纯拉高压缩率。"
+            ]
+          },
+          {
+            "heading": "第二步：按素材类型选编码",
+            "paragraphs": [
+              "照片优先用 mozjpeg 或质量 78–85 的 WebP；界面截图用量化 PNG 或无损 WebP；矢量图标保持 SVG 并做代码精简。"
+            ]
+          },
+          {
+            "heading": "第三步：100% 放大核对细节",
+            "paragraphs": [
+              "发布前放大查看皮肤过渡、天空渐变和细小文字边缘，确保没有明显色带或模糊。"
+            ]
+          }
+        ],
+        "relatedTools": [
+          {
+            "label": "图片压缩",
+            "href": "compress"
+          },
+          {
+            "label": "按最长边调整尺寸",
+            "href": "resize/by-longest-side"
+          },
+          {
+            "label": "SVG 压缩",
+            "href": "compress/svg"
+          }
+        ]
+      },
+      {
+        "slug": "understanding-heic-and-converting-iphone-photos",
+        "category": "移动设备",
+        "readTime": "4 分钟阅读",
+        "title": "HEIC 是什么格式？如何安全地将 iPhone 照片转为 JPG",
+        "summary": "了解苹果设备默认采用 HEIC 的原因、常见兼容性问题，以及如何在本地浏览器无上传转码。",
+        "sections": [
+          {
+            "heading": "为什么苹果设备使用 HEIC",
+            "paragraphs": [
+              "HEIC 基于高效视频编码技术，在相近画质下体积大约只有 JPG 的一半，能大幅节省手机存储空间。"
+            ]
+          },
+          {
+            "heading": "哪些场景会遇到兼容障碍",
+            "paragraphs": [
+              "许多网页表单、Windows 旧版看图软件、打印店和部分后台系统仍只接受 JPG 或 PNG 上传。"
+            ]
+          },
+          {
+            "heading": "为什么推荐本地浏览器转码",
+            "paragraphs": [
+              "个人证件或家庭照片上传到不明服务器存在隐私风险。使用基于 WebAssembly（如 heic2any）的本地工具，可在标签页内直接解码并自动修正旋转方向。"
+            ]
+          }
+        ],
+        "relatedTools": [
+          {
+            "label": "HEIC 转 JPG",
+            "href": "convert-heic"
+          },
+          {
+            "label": "调整尺寸",
+            "href": "resize"
+          }
+        ]
+      },
+      {
+        "slug": "social-media-avatar-and-id-photo-dimensions",
+        "category": "尺寸规范",
+        "readTime": "4 分钟阅读",
+        "title": "社交头像与证件照常用尺寸规范速查",
+        "summary": "整理主流社交平台圆形头像建议像素，以及常见证件照、护照签证构图注意事项。",
+        "sections": [
+          {
+            "heading": "主流平台圆形头像建议",
+            "paragraphs": [
+              "微信、GitHub、LinkedIn、X 和 Discord 等平台大多会把方形头像裁成圆形展示。导出 400×400px 至 800×800px 的居中构图最稳妥，四周建议预留少量边距。"
+            ]
+          },
+          {
+            "heading": "证件照与护照比例提醒",
+            "paragraphs": [
+              "常见规格包括美签 2×2 英寸（1:1）以及申根/多国签证 35×45 mm（7:9）。拍摄时请保持正面平视、光线均匀。不同机构要求会定期更新，提交前请以官方最新标准为准。"
+            ]
+          }
+        ],
+        "relatedTools": [
+          {
+            "label": "圆形头像裁剪",
+            "href": "avatar-crop"
+          },
+          {
+            "label": "证件照裁剪",
+            "href": "id-photo-crop"
+          }
+        ]
+      },
+      {
+        "slug": "how-to-optimize-animated-gifs",
+        "category": "动图技巧",
+        "readTime": "4 分钟阅读",
+        "title": "如何把 GIF 动图体积缩小 50%–80% 同时保持流畅",
+        "summary": "掌握裁掉冗余帧、调整分辨率与帧率、限制调色板三个关键杠杆，告别动图卡顿和超大体积。",
+        "sections": [
+          {
+            "heading": "先剪掉首尾静止帧",
+            "paragraphs": [
+              "录屏软件常会在开头或结尾多录 1–2 秒静止画面，先裁剪掉无效帧既能瘦身又能让循环节奏更紧凑。"
+            ]
+          },
+          {
+            "heading": "适度降低分辨率与帧率",
+            "paragraphs": [
+              "文档和聊天场景里的动图一般 480px–640px 宽、10–15 FPS 就足够流畅。宽度减半可直接减少 75% 的像素量。"
+            ]
+          },
+          {
+            "heading": "按内容选择色彩数",
+            "paragraphs": [
+              "扁平界面演示用 64 或 128 色往往已经足够清晰；实拍视频片段则建议保留 256 色。"
+            ]
+          }
+        ],
+        "relatedTools": [
+          {
+            "label": "GIF 压缩",
+            "href": "gif-compress"
+          },
+          {
+            "label": "GIF 裁剪帧",
+            "href": "gif-trim"
+          },
+          {
+            "label": "多图合成 GIF",
+            "href": "images-to-gif"
+          }
+        ]
+      },
+      {
+        "slug": "when-to-use-base64-images",
+        "category": "前端开发",
+        "readTime": "3 分钟阅读",
+        "title": "前端开发何时该用 Base64 内嵌图片，何时该用外链文件？",
+        "summary": "理解 Base64 编码约 33% 的体积膨胀代价，学会在合适场景内联小图标以减少请求数。",
+        "sections": [
+          {
+            "heading": "Base64 Data URI 的原理",
+            "paragraphs": [
+              "Base64 将二进制图片转为文本直接写进 HTML 或 CSS（如 data:image/png;base64,...），浏览器无需发起额外 HTTP 请求即可渲染。"
+            ]
+          },
+          {
+            "heading": "33% 体积膨胀与缓存取舍",
+            "paragraphs": [
+              "Base64 文本比原二进制文件大约 33%，且无法被浏览器跨页面单独缓存。大图转 Base64 反而会拖慢首屏解析。"
+            ]
+          },
+          {
+            "heading": "最佳适用场景",
+            "paragraphs": [
+              "适合 2–4 KB 以内的小图标、单文件离线 HTML 报告，或需要防外链拦截的邮件模板。"
+            ]
+          }
+        ],
+        "relatedTools": [
+          {
+            "label": "图片转 Base64",
+            "href": "base64"
+          },
+          {
+            "label": "SVG 压缩",
+            "href": "compress/svg"
+          }
+        ]
+      }
+    ]
   }
 }

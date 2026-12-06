@@ -13,7 +13,7 @@ export default function AppLayout({
   copy: PageCopy;
   onLocaleChange: (locale: SupportedLocale) => void;
 }) {
-  const layout = useLocaleSection<{ nav: { compress: string; resize: string; crop: string; convert: string; gif: string; all: string }; tools: string[] }>('layout');
+  const layout = useLocaleSection<{ nav: { compress: string; resize: string; crop: string; convert: string; gif: string; guides?: string; contact?: string; all: string }; tools: string[] }>('layout');
   const navText = layout.nav;
   const footerLinks = copy.footer.links;
   const footerLeft = copy.footer.left;
@@ -80,6 +80,16 @@ export default function AppLayout({
                   }
                 >
                   {navText.gif}
+                </NavLink>
+                <NavLink
+                  to={`/${locale}/guides`}
+                  className={({ isActive }) =>
+                    `text-sm font-semibold transition-colors ${
+                      isActive ? 'text-indigo-600' : 'text-slate-500 hover:text-slate-900'
+                    }`
+                  }
+                >
+                  {navText.guides ?? 'Guides'}
                 </NavLink>
                 <div className="group relative py-2">
                   <div className="flex items-center gap-1 text-sm font-semibold text-slate-500 transition-colors group-hover:text-slate-900">
@@ -148,12 +158,18 @@ export default function AppLayout({
               </span>
             ))}
           </div>
-          <div className="flex justify-center gap-6 text-xs text-slate-400 md:justify-end">
+          <div className="flex flex-wrap justify-center gap-6 text-xs text-slate-400 md:justify-end">
+            <Link to={`/${locale}/guides`} className="transition-colors hover:text-slate-700">
+              {navText.guides ?? 'Guides'}
+            </Link>
             {footerLinks.map((label, index) => (
               <Link key={label} to={`/${locale}/${['about', 'terms', 'privacy'][index]}`} className="transition-colors hover:text-slate-700">
                 {label}
               </Link>
             ))}
+            <Link to={`/${locale}/contact`} className="transition-colors hover:text-slate-700">
+              {navText.contact ?? 'Contact'}
+            </Link>
           </div>
         </div>
       </footer>

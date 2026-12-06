@@ -112,7 +112,7 @@ export default function ImageBase64Page() {
   return <main className="bg-[#f9fafc]">
     <section className="relative min-h-[500px] pt-7 pb-14">
       <div className="relative mx-auto flex max-w-[82rem] flex-col px-6">
-        <div className="mb-6 text-center"><h2 className="text-2xl font-bold text-slate-900 md:text-3xl">{copy.title}</h2><p className="mt-2 text-base font-medium text-slate-500">{copy.subtitle}</p></div>
+        <div className="mb-6 text-center"><h1 className="text-2xl font-bold text-slate-900 md:text-3xl">{copy.title}</h1><p className="mt-2 text-base font-medium text-slate-500">{copy.subtitle}</p></div>
         <div className="mx-auto mb-6 grid w-full max-w-md grid-cols-2 gap-1 rounded-lg bg-slate-200 p-1">
           {(['encode', 'decode'] as const).map((item) => <button key={item} type="button" onClick={() => setDirection(item)} className={`rounded-md px-4 py-2.5 text-sm font-bold ${direction === item ? 'bg-white text-[#3525cd] shadow-sm' : 'text-slate-500'}`}>{copy[item]}</button>)}
         </div>

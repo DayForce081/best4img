@@ -57,7 +57,7 @@ export default function DropZone({
 
   return (
     <div
-      className={`${isEasy ? 'rounded-xl border border-slate-200/70 bg-white/72 p-10 shadow-sm backdrop-blur-[2px]' : 'rounded-xl bg-white/40 p-10 shadow-sm backdrop-blur-sm'} group cursor-pointer transition-colors duration-300 hover:bg-indigo-50/60 ${isDragOver ? 'bg-indigo-50/80' : ''}`}
+      className={`${isEasy ? 'rounded-xl border border-slate-200/70 bg-white/72 p-10 shadow-sm backdrop-blur-[2px]' : 'rounded-xl bg-white/40 p-10 shadow-sm backdrop-blur-sm'} group cursor-pointer transition-colors duration-300 hover:bg-indigo-50/35 ${isDragOver ? 'bg-indigo-50/50' : ''}`}
       onDragOver={handleDragOver}
       onDragLeave={handleDragLeave}
       onDrop={handleDrop}
@@ -66,8 +66,8 @@ export default function DropZone({
       }}
     >
       <div
-        className={`relative overflow-hidden rounded-lg border-2 border-dashed p-2 text-center transition-all duration-300 group-hover:bg-indigo-50/40 ${
-          isDragOver ? 'drop-zone-active border-indigo-300' : isEasy ? 'border-slate-300' : 'border-blue-200/50'
+        className={`relative overflow-hidden rounded-lg border-2 border-dashed p-2 text-center transition-all duration-200 group-hover:border-indigo-300 group-hover:bg-indigo-50/20 ${
+          isDragOver ? 'drop-zone-active border-indigo-300' : 'border-indigo-200'
         }`}
       >
         <input
@@ -79,14 +79,14 @@ export default function DropZone({
           onChange={handleFileSelect}
         />
         <div className="flex flex-col items-center gap-2 py-4">
-          <div className={`mb-1 flex items-center justify-center transition-colors duration-300 w-20 h-20 ${isEasy ? 'text-slate-300 group-hover:text-slate-500' : 'text-primary/20 group-hover:text-primary'}`}>
+          <div className="mb-1 flex h-20 w-20 items-center justify-center text-indigo-300 transition-all duration-200 group-hover:scale-105 group-hover:text-indigo-400">
             <span className="material-symbols-outlined !text-6xl">
               upload_file
             </span>
           </div>
-          <h1 className="text-2xl font-bold tracking-tight text-on-surface">
+          <p className="text-2xl font-bold tracking-tight text-on-surface">
             {copy?.dropTitle ?? 'Drop or Select your files here'}
-          </h1>
+          </p>
           <p className="font-medium text-sm text-slate-500">
             {copy?.dropHint ?? `up to ${maxFiles} files, max ${maxFileSize / (1024 * 1024)}MB each`}
           </p>

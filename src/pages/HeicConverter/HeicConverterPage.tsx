@@ -12,9 +12,9 @@ export default function HeicConverterPage() {
       <section className="relative min-h-[500px] border-b border-slate-200 bg-[#f9fafc] pt-7 pb-14">
         <div className="relative mx-auto max-w-[82rem] px-6 flex flex-col items-center">
           <div className="text-center mb-8">
-            <h2 className="font-bold tracking-tighter text-slate-900 text-2xl md:text-3xl">
+            <h1 className="font-bold tracking-tighter text-slate-900 text-2xl md:text-3xl">
               {heicCopy?.heroTitle ?? 'HEIC to JPG'}
-            </h2>
+            </h1>
             <p className="text-slate-500 font-medium mt-2 text-base">
               {heicCopy?.heroSubtitle ?? 'Convert Apple HEIC photos quickly'}
             </p>
@@ -31,13 +31,13 @@ export default function HeicConverterPage() {
             <section className="mb-24">
               {/* Hero */}
               <div className="mb-16 text-center">
-                <h1 className="mb-3 text-4xl font-medium tracking-tight text-on-surface md:text-5xl">
+                <h2 className="mb-3 text-4xl font-medium tracking-tight text-on-surface md:text-5xl">
                   {heicCopy?.content?.hero?.title?.split('\n').map((line, index) => (
                     <span key={`${line}-${index}`} className="block">
                       {line}
                     </span>
                   ))}
-                </h1>
+                </h2>
                 <p className="text-lg text-on-surface-variant max-w-2xl mx-auto">
                   {heicCopy?.content?.hero?.subtitle}
                 </p>

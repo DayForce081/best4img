@@ -150,7 +150,7 @@ export default function ColorPalettePage() {
 
   return <main className="bg-[#f9fafc]">
     <section className="relative min-h-[500px] pt-7 pb-14"><div className="relative mx-auto flex max-w-[82rem] flex-col px-6">
-      <div className="mb-8 text-center"><h2 className="text-2xl font-bold tracking-tighter text-slate-900 md:text-3xl">{copy.title}</h2><p className="mt-2 text-base font-medium text-slate-500">{copy.subtitle}</p></div>
+      <div className="mb-8 text-center"><h1 className="text-2xl font-bold tracking-tighter text-slate-900 md:text-3xl">{copy.title}</h1><p className="mt-2 text-base font-medium text-slate-500">{copy.subtitle}</p></div>
       <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-start">
         {image ? <section className="flex min-h-[24rem] flex-col rounded-xl border border-slate-200/70 bg-white/80 p-5 shadow-sm backdrop-blur-[2px]">
           <div className="mb-4 flex flex-wrap items-center justify-between gap-3"><div className="min-w-0"><p className="text-sm font-bold text-slate-500">{copy.preview}</p><h3 className="truncate text-lg font-bold tracking-tight text-slate-900" title={file?.name}>{file?.name}</h3></div><label className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-bold text-slate-600 transition-colors hover:text-slate-900"><span className="material-symbols-outlined text-[18px]">add_photo_alternate</span>{copy.chooseAnother}<input ref={inputRef} type="file" accept={ACCEPTED_TYPES.join(',')} className="hidden" onChange={(event) => { selectFiles(Array.from(event.target.files ?? [])); event.currentTarget.value = ''; }} /></label></div>

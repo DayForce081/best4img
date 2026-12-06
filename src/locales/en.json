@@ -1,25 +1,28 @@
 {
   "info": {
     "about": {
-      "title": "About Us",
-      "intro": "BEST4IMG is a free collection of fast, private, and approachable image tools.",
+      "title": "About BEST4IMG",
+      "intro": "BEST4IMG is a free, privacy-first suite of browser-based image tools built for creators, developers, and everyday web workflows.",
       "sections": [
         {
           "title": "What we build",
           "paragraphs": [
-            "We provide compression, resizing, cropping, conversion, watermark, GIF, and creative image tools in one focused workspace."
+            "We provide fast, focused utilities for image compression, resizing, cropping, format conversion, HEIC decoding, watermarking, GIF editing, and creative pixel or glitch effects in one clean workspace.",
+            "Each tool is designed around real publishing needs—such as reducing website page weight for Core Web Vitals, preparing product photos for e-commerce, or formatting avatars and ID photos without installing heavy desktop software."
           ]
         },
         {
-          "title": "Local first",
+          "title": "Local-first WebAssembly architecture",
           "paragraphs": [
-            "Most image processing runs on your device with browser technologies such as Canvas, WebAssembly, and Web Workers. Your images are not intentionally uploaded to our servers to perform these operations."
+            "Image processing on BEST4IMG runs directly on your device using modern browser APIs including HTML5 Canvas, OffscreenCanvas, Web Workers, and WebAssembly codecs such as mozjpeg, libimagequant, oxipng, and heic2any.",
+            "Because the heavy computation happens locally in your browser tab, your photos are not uploaded to remote servers just to be resized, cropped, or compressed."
           ]
         },
         {
-          "title": "Our principles",
+          "title": "Editorial guides and transparency",
           "paragraphs": [
-            "We favor clear controls, predictable output, and sensible performance. We add features when they are genuinely useful and suitable for local processing."
+            "Alongside our interactive tools, we publish practical guides explaining image formats, compression trade-offs, and dimension standards so users can make informed choices before exporting.",
+            "If you have feedback, bug reports, or partnership questions, you can reach us anytime at support@best4img.com."
           ]
         }
       ]
@@ -84,31 +87,39 @@
     },
     "privacy": {
       "title": "Privacy Policy",
-      "intro": "BEST4IMG uses a local-first approach. This policy explains how images and basic technical information are handled.",
-      "updated": "Last updated: September 5, 2026",
+      "intro": "BEST4IMG uses a local-first architecture for image processing. This policy explains how your images, browser storage, cookies, and third-party advertising services work on our site.",
+      "updated": "Last updated: December 6, 2026",
       "sections": [
         {
-          "title": "Image processing",
+          "title": "Local image processing",
           "paragraphs": [
-            "Images you select are normally read and processed within the current browser tab. They are not intentionally uploaded to our servers to run image tools."
+            "Images you select are read and processed locally within your browser tab using Canvas, Web Workers, and WebAssembly. Your image files are not uploaded to or stored on BEST4IMG servers to run our editing tools."
           ]
         },
         {
-          "title": "Temporary browser data",
+          "title": "Browser storage and preferences",
           "paragraphs": [
-            "The site may create previews, results, and temporary object URLs in memory, and may store necessary preferences such as language locally in your browser."
+            "The site creates temporary object URLs in memory for previews and downloads, and stores basic preferences such as your selected interface language in localStorage. Closing the tab or clearing site data removes these temporary items."
           ]
         },
         {
-          "title": "Basic technical information",
+          "title": "Google AdSense and third-party advertising cookies",
           "paragraphs": [
-            "Hosting infrastructure may record request times, URLs, browser types, network addresses, and error logs for security and reliability. These logs do not contain images processed locally."
+            "BEST4IMG uses Google AdSense to display advertisements that keep our tools free to use. Third-party vendors, including Google, use cookies to serve ads based on a user’s prior visits to this website or other websites.",
+            "Google’s use of advertising cookies enables it and its partners to serve ads to you based on your visit to BEST4IMG and/or other sites on the Internet.",
+            "You may opt out of personalized advertising by visiting Google Ads Settings (https://adssettings.google.com) or by visiting www.aboutads.info/choices to manage third-party vendor cookies."
           ]
         },
         {
-          "title": "Your choices",
+          "title": "Server logs and security",
           "paragraphs": [
-            "You can stop processing, close the page, or clear locally stored site data through your browser settings at any time."
+            "Our hosting and CDN infrastructure may record standard technical request metadata such as timestamps, requested URLs, browser user-agent strings, IP addresses, and error logs for security, abuse prevention, and uptime monitoring. These logs never contain the images you process locally."
+          ]
+        },
+        {
+          "title": "Contact for privacy inquiries",
+          "paragraphs": [
+            "If you have any questions about this Privacy Policy or how data is handled on BEST4IMG, please contact us at support@best4img.com."
           ]
         }
       ]
@@ -166,10 +177,53 @@
             "Keep your originals",
             "The tools are not a backup service"
           ]
+        ],
+        "contact": [
+          [
+            "mail",
+            "Direct Email",
+            "Reach our team directly at support@best4img.com"
+          ],
+          [
+            "bug_report",
+            "Bug Reports",
+            "Share browser & format details for faster fixes"
+          ],
+          [
+            "schedule",
+            "Response Time",
+            "Typical reply within 1–3 business days"
+          ]
         ]
       },
       "tagline": "Make image work feel simple.",
       "explore": "Explore image tools"
+    },
+    "contact": {
+      "title": "Contact Us",
+      "intro": "Have a question, bug report, feature suggestion, or policy inquiry? We welcome feedback from our users and partners.",
+      "updated": "Support email: support@best4img.com",
+      "sections": [
+        {
+          "title": "General support and bug reports",
+          "paragraphs": [
+            "If a tool behaves unexpectedly or a specific image format fails to process, please email support@best4img.com with your browser name, device type, and a brief description of the issue (no need to send private images).",
+            "We typically review and respond to support messages within 1 to 3 business days."
+          ]
+        },
+        {
+          "title": "Feature requests and format support",
+          "paragraphs": [
+            "Looking for a specific export preset, social media dimension, or batch workflow? Let us know what you are working on so we can prioritize genuinely useful improvements."
+          ]
+        },
+        {
+          "title": "Privacy, copyright, and advertising inquiries",
+          "paragraphs": [
+            "For questions regarding our Privacy Policy, Terms of Service, copyright notices, or advertising partnerships, please write directly to support@best4img.com."
+          ]
+        }
+      ]
     }
   },
   "site": {
@@ -1289,7 +1343,9 @@
       "crop": "Crop",
       "convert": "Convert",
       "gif": "GIF Maker",
-      "all": "All tools"
+      "all": "All tools",
+      "guides": "Guides",
+      "contact": "Contact"
     },
     "tools": [
       "Rotate & Flip",
@@ -1319,5 +1375,371 @@
     "forward": "Forward",
     "reverse": "Reverse",
     "pingPong": "Ping-pong"
+  },
+  "seoPages": {
+    "home": {
+      "title": "BEST4IMG | Free Local Image Tools & Optimizer",
+      "description": "Compress, resize, crop, convert, watermark, and edit images and GIFs locally in your browser with zero server uploads."
+    },
+    "compress": {
+      "title": "Image Compressor (JPG, PNG, WebP) | BEST4IMG",
+      "description": "Compress JPG, PNG, and WebP images locally in your browser using WebAssembly codecs without uploading files."
+    },
+    "compress/svg": {
+      "title": "SVG Compressor & Optimizer | BEST4IMG",
+      "description": "Optimize and minify SVG vector files locally in your browser while preserving crisp visual paths."
+    },
+    "resize": {
+      "title": "Resize Images Online (Pixels, Percent, GIF) | BEST4IMG",
+      "description": "Resize JPG, PNG, WebP, and animated GIF images by percentage, exact dimensions, or longest side in your browser."
+    },
+    "resize/by-percentage": {
+      "title": "Resize Images by Percentage | BEST4IMG",
+      "description": "Scale images proportionally by percentage locally in your browser with instant batch export."
+    },
+    "resize/by-longest-side": {
+      "title": "Resize Images by Longest Side | BEST4IMG",
+      "description": "Fit images to a maximum width or height automatically while preserving aspect ratio."
+    },
+    "resize/gif": {
+      "title": "Resize Animated GIFs | BEST4IMG",
+      "description": "Resize animated GIFs locally in your browser while preserving frame timing and animation."
+    },
+    "crop": {
+      "title": "Crop Images & Aspect Ratios | BEST4IMG",
+      "description": "Crop photos and graphics with custom dimensions or social aspect ratios directly in your browser."
+    },
+    "crop/gif": {
+      "title": "Crop Animated GIFs | BEST4IMG",
+      "description": "Crop animated GIF frames cleanly in your browser without losing animation playback."
+    },
+    "avatar-crop": {
+      "title": "Circular Avatar & Profile Picture Cropper | BEST4IMG",
+      "description": "Create crisp circular or rounded profile pictures for social media and apps locally in your browser."
+    },
+    "id-photo-crop": {
+      "title": "ID & Passport Photo Cropper | BEST4IMG",
+      "description": "Crop and frame portrait photos to common passport, visa, and ID aspect ratios locally on your device."
+    },
+    "rotate": {
+      "title": "Rotate & Flip Images | BEST4IMG",
+      "description": "Rotate images 90/180/270 degrees or flip horizontally and vertically in batch right in your browser."
+    },
+    "convert": {
+      "title": "Image Format Converter (JPG, PNG, WebP) | BEST4IMG",
+      "description": "Convert images between JPG, PNG, and WebP formats locally in your browser with batch ZIP download."
+    },
+    "convert/image-to-jpg": {
+      "title": "Convert Images to JPG | BEST4IMG",
+      "description": "Convert PNG, WebP, and other web images to compatible JPG files locally in your browser."
+    },
+    "convert/image-to-png": {
+      "title": "Convert Images to PNG | BEST4IMG",
+      "description": "Convert JPG and WebP images to lossless PNG with transparency support in your browser."
+    },
+    "convert-heic": {
+      "title": "HEIC to JPG & PNG Converter | BEST4IMG",
+      "description": "Convert Apple iPhone HEIC/HEIF photos to JPG or PNG locally in your browser with no uploads."
+    },
+    "watermark": {
+      "title": "Add Text or Logo Watermark to Images | BEST4IMG",
+      "description": "Protect photos with custom text or image watermarks, adjustable opacity, and batch export."
+    },
+    "base64": {
+      "title": "Image to Base64 & Base64 to Image | BEST4IMG",
+      "description": "Encode images into Base64 data URIs or decode Base64 strings back into downloadable images locally."
+    },
+    "pixel-art": {
+      "title": "Image to Pixel Art Converter | BEST4IMG",
+      "description": "Turn photos into retro pixel art with customizable color palettes and crisp nearest-neighbor scaling."
+    },
+    "color-palette": {
+      "title": "Image Color Palette Extractor (CSS & Tailwind) | BEST4IMG",
+      "description": "Extract dominant color palettes from any image and export HEX, RGB, CSS variables, or Tailwind config."
+    },
+    "gif-compress": {
+      "title": "GIF Compressor & Optimizer | BEST4IMG",
+      "description": "Reduce animated GIF file sizes locally by tuning colors, frame rate, and dimensions."
+    },
+    "gif-trim": {
+      "title": "GIF Frame Trimmer & Speed Editor | BEST4IMG",
+      "description": "Trim GIF frame ranges, adjust per-frame delay, or reverse and ping-pong animations in your browser."
+    },
+    "images-to-gif": {
+      "title": "Images to Animated GIF Maker | BEST4IMG",
+      "description": "Combine multiple JPG, PNG, or WebP images into a smooth animated GIF with custom frame timing."
+    },
+    "merge-images": {
+      "title": "Merge & Stitch Images Online | BEST4IMG",
+      "description": "Combine multiple images vertically, horizontally, or in grids with custom spacing and backgrounds."
+    },
+    "glitch-image": {
+      "title": "Glitch Image Effect Generator | BEST4IMG",
+      "description": "Apply RGB split, scanline, and VHS-style glitch effects to photos locally in your browser."
+    },
+    "glitch-gif": {
+      "title": "Glitch GIF Animation Generator | BEST4IMG",
+      "description": "Turn any static photo into a looping glitch-effect animated GIF right in your browser."
+    },
+    "about": {
+      "title": "About Us | BEST4IMG",
+      "description": "Learn how BEST4IMG builds fast, private, WebAssembly-powered image tools that run locally in your browser."
+    },
+    "terms": {
+      "title": "Terms of Service | BEST4IMG",
+      "description": "Read the Terms of Service for using BEST4IMG local browser-based image utilities."
+    },
+    "privacy": {
+      "title": "Privacy Policy | BEST4IMG",
+      "description": "Understand BEST4IMG local-first image processing, browser storage, and Google AdSense cookie disclosures."
+    },
+    "contact": {
+      "title": "Contact Us | BEST4IMG",
+      "description": "Contact BEST4IMG for technical support, feature suggestions, privacy questions, or partnership inquiries."
+    },
+    "guides": {
+      "title": "Image Optimization & Format Guides | BEST4IMG",
+      "description": "Practical tutorials on image compression, JPG vs PNG vs WebP, HEIC conversion, GIF optimization, and web performance."
+    }
+  },
+  "guides": {
+    "eyebrow": "BEST4IMG Guides",
+    "title": "Practical Image Optimization & Format Guides",
+    "subtitle": "Clear, hands-on explanations of image formats, compression trade-offs, and web performance—written for creators and developers.",
+    "backToGuides": "All guides",
+    "readGuide": "Read guide",
+    "tryToolsTitle": "Try the related tools on BEST4IMG",
+    "articles": [
+      {
+        "slug": "jpg-vs-png-vs-webp",
+        "category": "Formats",
+        "readTime": "4 min read",
+        "title": "JPG vs PNG vs WebP: Which Image Format Should You Choose?",
+        "summary": "A practical breakdown of compression, transparency, browser support, and file size across the three most common web image formats.",
+        "sections": [
+          {
+            "heading": "When JPG is still the right choice",
+            "paragraphs": [
+              "JPG (JPEG) uses lossy compression tuned for continuous-tone photography—landscapes, portraits, and product shots with subtle gradients. Because it discards imperceptible high-frequency color detail, a 12-megapixel photo can shrink from 5 MB to under 300 KB without looking noticeably soft.",
+              "The main limitation of JPG is that it does not support transparency, and sharp high-contrast edges (such as UI screenshots or small text) can develop faint compression halos if saved at low quality."
+            ]
+          },
+          {
+            "heading": "When PNG is worth the extra bytes",
+            "paragraphs": [
+              "PNG uses lossless compression and supports full 8-bit alpha transparency. That makes it the standard choice for logos, icons, UI screenshots, diagrams, and any graphic where crisp text or transparent edges matter.",
+              "Raw 24-bit or 32-bit PNG files can be large, but palette quantization (like libimagequant used in BEST4IMG) often reduces PNG size by 60–75% while keeping edges sharp."
+            ]
+          },
+          {
+            "heading": "Why WebP wins for modern websites",
+            "paragraphs": [
+              "WebP supports both lossy and lossless compression as well as alpha transparency. In typical web benchmarks, lossy WebP files are 25–35% smaller than comparable JPGs, and lossless WebP files are noticeably smaller than unoptimized PNGs.",
+              "All modern browsers—Chrome, Safari, Firefox, and Edge—support WebP natively, making it the default recommendation for web publishing."
+            ]
+          }
+        ],
+        "relatedTools": [
+          {
+            "label": "Format Converter",
+            "href": "convert"
+          },
+          {
+            "label": "Image Compressor",
+            "href": "compress"
+          }
+        ]
+      },
+      {
+        "slug": "compress-images-for-core-web-vitals",
+        "category": "Performance",
+        "readTime": "5 min read",
+        "title": "How to Compress Images for Faster Websites and Core Web Vitals",
+        "summary": "Learn how resizing, format selection, and smart compression improve Largest Contentful Paint (LCP) without sacrificing visual quality.",
+        "sections": [
+          {
+            "heading": "1. Resize before you compress",
+            "paragraphs": [
+              "The single biggest mistake on blogs and online stores is uploading raw 4000px camera photos into an 800px layout container. Even aggressive compression cannot beat removing 90% of unused pixels first.",
+              "Aim for 1× to 2× the rendered CSS width—for example, 1600px wide for a full-width 800px hero banner on Retina displays."
+            ]
+          },
+          {
+            "heading": "2. Choose the right codec per asset type",
+            "paragraphs": [
+              "Photos compress best with mozjpeg or lossy WebP around quality 78–85. Interface screenshots and illustrations compress best with quantized PNG or lossless WebP.",
+              "Vector logos and simple icons should stay in SVG and be minified to remove editor metadata."
+            ]
+          },
+          {
+            "heading": "3. Verify visual quality at 100% zoom",
+            "paragraphs": [
+              "Automated sliders can sometimes introduce banding in skies or blur fine typography. Always inspect skin tones, gradients, and text edges before publishing."
+            ]
+          }
+        ],
+        "relatedTools": [
+          {
+            "label": "Image Compressor",
+            "href": "compress"
+          },
+          {
+            "label": "Resize by Longest Side",
+            "href": "resize/by-longest-side"
+          },
+          {
+            "label": "SVG Compressor",
+            "href": "compress/svg"
+          }
+        ]
+      },
+      {
+        "slug": "understanding-heic-and-converting-iphone-photos",
+        "category": "Mobile",
+        "readTime": "4 min read",
+        "title": "What Is a HEIC File and How to Convert iPhone Photos Safely",
+        "summary": "Why Apple devices save photos as .heic, where compatibility breaks, and how to convert HEIC to JPG locally without uploading private photos.",
+        "sections": [
+          {
+            "heading": "Why Apple uses HEIC",
+            "paragraphs": [
+              "HEIC (High Efficiency Image Container) is based on the HEVC video standard. It stores high-dynamic-range photos in roughly half the file size of a traditional JPG, saving storage on iPhones and iPads."
+            ]
+          },
+          {
+            "heading": "Where HEIC runs into trouble",
+            "paragraphs": [
+              "Many web forms, Windows applications, older CMS platforms, and print kiosks still expect standard JPG or PNG files and reject .heic uploads."
+            ]
+          },
+          {
+            "heading": "Converting locally for privacy",
+            "paragraphs": [
+              "Instead of uploading personal family or travel photos to remote conversion servers, browser-based WebAssembly decoders (such as heic2any) convert HEIC to JPG directly inside your browser tab with EXIF orientation corrected automatically."
+            ]
+          }
+        ],
+        "relatedTools": [
+          {
+            "label": "HEIC to JPG Converter",
+            "href": "convert-heic"
+          },
+          {
+            "label": "Resize Images",
+            "href": "resize"
+          }
+        ]
+      },
+      {
+        "slug": "social-media-avatar-and-id-photo-dimensions",
+        "category": "Sizing",
+        "readTime": "4 min read",
+        "title": "Social Media Avatar and ID Photo Dimensions: Practical Checklist",
+        "summary": "Recommended pixel sizes, aspect ratios, and framing tips for profile pictures, banners, and standard portrait documents.",
+        "sections": [
+          {
+            "heading": "Profile avatars across platforms",
+            "paragraphs": [
+              "Most platforms—including LinkedIn, GitHub, X, Discord, and Slack—display profile avatars inside a circle even when you upload a square image. Uploading a 400×400px to 800×800px square with centered framing ensures crisp rendering without clipping key details."
+            ]
+          },
+          {
+            "heading": "Framing ID and passport portraits",
+            "paragraphs": [
+              "Common physical standards include 2×2 inches (51×51 mm, 1:1) for US passports and 35×45 mm (7:9) for Schengen/EU and many Asian visas. Keep your head centered, eyes level, and avoid harsh shadows against a plain background.",
+              "Because official rules vary by country and can change, always verify exact head-height and background requirements on the issuing agency’s website."
+            ]
+          }
+        ],
+        "relatedTools": [
+          {
+            "label": "Circular Avatar Crop",
+            "href": "avatar-crop"
+          },
+          {
+            "label": "ID Photo Crop",
+            "href": "id-photo-crop"
+          }
+        ]
+      },
+      {
+        "slug": "how-to-optimize-animated-gifs",
+        "category": "Animation",
+        "readTime": "4 min read",
+        "title": "How to Shrink Animated GIFs Without Ruining Smoothness",
+        "summary": "Three levers—dimensions, frame rate, and palette size—that cut GIF file sizes by 50–80% for docs, Slack, and web pages.",
+        "sections": [
+          {
+            "heading": "Trim dead frames first",
+            "paragraphs": [
+              "Screen recordings often include 1–2 seconds of idle cursor time at the beginning or end. Trimming those frames immediately reduces file size and makes the loop feel snappier."
+            ]
+          },
+          {
+            "heading": "Scale down resolution and frame rate",
+            "paragraphs": [
+              "Most inline documentation GIFs look great at 480px–640px wide and 10–15 frames per second. Cutting width in half reduces pixel count by 75%."
+            ]
+          },
+          {
+            "heading": "Tune color palette",
+            "paragraphs": [
+              "GIF supports at most 256 colors per frame. Flat UI demos often look clean with 64 or 128 colors, whereas video clips benefit from 256 colors with dithering."
+            ]
+          }
+        ],
+        "relatedTools": [
+          {
+            "label": "GIF Compressor",
+            "href": "gif-compress"
+          },
+          {
+            "label": "GIF Frame Trimmer",
+            "href": "gif-trim"
+          },
+          {
+            "label": "Images to GIF",
+            "href": "images-to-gif"
+          }
+        ]
+      },
+      {
+        "slug": "when-to-use-base64-images",
+        "category": "Development",
+        "readTime": "3 min read",
+        "title": "When to Use Base64 Data URIs vs External Image Files",
+        "summary": "Understand the 33% size overhead of Base64 encoding and when inlining tiny icons actually improves frontend performance.",
+        "sections": [
+          {
+            "heading": "How Base64 data URIs work",
+            "paragraphs": [
+              "A Base64 data URI embeds binary image bytes directly inside HTML or CSS text (for example, data:image/png;base64,...). The browser renders it immediately without making a separate network request."
+            ]
+          },
+          {
+            "heading": "The 33% overhead trade-off",
+            "paragraphs": [
+              "Base64 text is roughly 33% larger than the original binary image, and it cannot be cached independently across pages by the browser. Inlining large photos bloats your HTML/CSS bundle and delays first paint."
+            ]
+          },
+          {
+            "heading": "Best use cases",
+            "paragraphs": [
+              "Use Base64 for tiny UI icons under 2–4 KB, offline single-file HTML reports, or email templates where external image blocking is common."
+            ]
+          }
+        ],
+        "relatedTools": [
+          {
+            "label": "Image to Base64",
+            "href": "base64"
+          },
+          {
+            "label": "SVG Compressor",
+            "href": "compress/svg"
+          }
+        ]
+      }
+    ]
   }
 }

@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import type { PageCopy, SupportedLocale } from '../i18n';
 import { useLocaleSection } from '../localization';
 
-type PageKind = 'about' | 'terms' | 'privacy';
+type PageKind = 'about' | 'terms' | 'privacy' | 'contact';
 type Section = { title: string; paragraphs: string[] };
 type InfoCopy = { title: string; intro: string; updated?: string; sections: Section[] };
 type InfoUi = { eyebrow: string; highlights: Record<PageKind, string[][]>; tagline: string; explore: string };

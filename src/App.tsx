@@ -35,6 +35,7 @@ const IdPhotoCropPage = lazy(() => import('./pages/IdPhotoCropPage'));
 const GlitchImagePage = lazy(() => import('./pages/GlitchImagePage'));
 const GlitchGifPage = lazy(() => import('./pages/GlitchGifPage'));
 const GifTrimPage = lazy(() => import('./pages/GifTrimPage'));
+const GuidesPage = lazy(() => import('./pages/GuidesPage'));
 
 function getDocumentLang(locale: SupportedLocale): string {
   switch (locale) {
@@ -97,6 +98,8 @@ export default function App() {
   const locale = useMemo(() => getLocaleFromPath(pathname), [pathname]);
   const contentLocale = getContentLocale(locale ?? DEFAULT_LOCALE);
   const pageCopy = useLocaleSection<PageCopy>('site');
+  const seoPages = useLocaleSection<Record<string, { title: string; description: string }>>('seoPages');
+  const guidesList = useLocaleSection<{ articles: Array<{ slug: string; title: string; summary: string }> }>('guides');
   const { loading } = useLocaleSection<{ loading: string }>('common');
   const loadingFallback = <main className="bg-[#f9fafc] p-8 text-center text-sm font-bold text-slate-500">{loading}</main>;
 
@@ -108,15 +111,24 @@ export default function App() {
 
     setTranslationLocale(locale);
 
+    const segments = pathname.split('/').filter(Boolean);
+    const subPath = segments.slice(1).join('/');
+    const guideSlug = subPath.startsWith('guides/') ? subPath.slice('guides/'.length) : '';
+    const matchedGuide = guideSlug ? guidesList?.articles?.find((item) => item.slug === guideSlug) : undefined;
+    const routeSeo = matchedGuide
+      ? { title: `${matchedGuide.title} | BEST4IMG`, description: matchedGuide.summary }
+      : seoPages?.[subPath || 'home'];
+
     document.documentElement.lang = getDocumentLang(locale);
     document.documentElement.dir = 'ltr';
-    document.title = pageCopy.seo.title;
-    upsertMeta('description', pageCopy.seo.description);
+    document.title = routeSeo?.title || pageCopy.seo.title;
+    upsertMeta('description', routeSeo?.description || pageCopy.seo.description);
 
     const origin = window.location.origin;
+    const suffix = subPath ? `/${subPath}` : '';
     upsertLink('link[rel="canonical"]', {
       rel: 'canonical',
-      href: `${origin}${getLocalePath(locale)}`,
+      href: `${origin}${getLocalePath(locale)}${suffix}`,
     });
 
     SUPPORTED_LOCALES.forEach((supportedLocale) => {
@@ -124,16 +136,16 @@ export default function App() {
       upsertLink(`link[rel="alternate"][hreflang="${hrefLang}"]`, {
         rel: 'alternate',
         hreflang: hrefLang,
-        href: `${origin}${getLocalePath(supportedLocale)}`,
+        href: `${origin}${getLocalePath(supportedLocale)}${suffix}`,
       });
     });
 
     upsertLink('link[rel="alternate"][hreflang="x-default"]', {
       rel: 'alternate',
       hreflang: 'x-default',
-      href: `${origin}${getLocalePath(DEFAULT_LOCALE)}`,
+      href: `${origin}${getLocalePath(DEFAULT_LOCALE)}${suffix}`,
     });
-  }, [locale, pageCopy, navigate]);
+  }, [locale, pathname, pageCopy, seoPages, guidesList, navigate]);
 
   const handleLocaleChange = (nextLocale: SupportedLocale) => {
     localStorage.setItem(LOCALE_STORAGE_KEY, nextLocale);
@@ -177,6 +189,23 @@ export default function App() {
         <Route path="about" element={<InfoPage kind="about" />} />
         <Route path="terms" element={<InfoPage kind="terms" />} />
         <Route path="privacy" element={<InfoPage kind="privacy" />} />
+        <Route path="contact" element={<InfoPage kind="contact" />} />
+        <Route
+          path="guides"
+          element={(
+            <Suspense fallback={loadingFallback}>
+              <GuidesPage />
+            </Suspense>
+          )}
+        />
+        <Route
+          path="guides/:slug"
+          element={(
+            <Suspense fallback={loadingFallback}>
+              <GuidesPage />
+            </Suspense>
+          )}
+        />
         <Route
           path="pixel-art"
           element={(
