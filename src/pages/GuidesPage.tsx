@@ -1,5 +1,6 @@
-import { Link, Navigate, useParams } from 'react-router-dom';
+import { Link, useParams } from 'react-router-dom';
 import { useLocaleSection } from '../localization';
+import NotFoundPage from './NotFoundPage';
 
 type GuideSection = {
   heading: string;
@@ -33,7 +34,7 @@ export default function GuidesPage() {
   if (slug) {
     const article = copy.articles.find((item) => item.slug === slug);
     if (!article) {
-      return <Navigate to={`/${locale}/guides`} replace />;
+      return <NotFoundPage locale={locale} />;
     }
 
     return (
