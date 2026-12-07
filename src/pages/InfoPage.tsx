@@ -22,7 +22,17 @@ export default function InfoPage({ kind }: { kind: PageKind }) {
             <p className="mb-4 text-xs font-semibold text-slate-500">BEST4IMG · {ui.eyebrow}</p>
             <h1 className="text-3xl font-bold text-slate-950 md:text-4xl">{copy.title}</h1>
             <p className="mt-5 text-base leading-8 text-slate-600 md:text-lg">{copy.intro}</p>
-            {copy.updated && <p className="mt-5 text-xs text-slate-500">{copy.updated}</p>}
+            {copy.updated && (
+              <p className="mt-5 text-xs text-slate-500">
+                {kind === 'contact' ? (
+                  <a href="mailto:support@best4img.com" className="font-semibold text-[#3525cd] hover:underline">
+                    {copy.updated}
+                  </a>
+                ) : (
+                  copy.updated
+                )}
+              </p>
+            )}
           </header>
           <div className="grid gap-4 pb-10 md:grid-cols-3">
             {highlights.map(([icon, title, detail], index) => <div key={title} className="flex h-full flex-col items-center gap-3 rounded-lg border border-slate-200 bg-white px-4 py-6 text-center"><span aria-hidden="true" className={`material-symbols-outlined ${index === 0 ? 'text-emerald-600' : index === 1 ? 'text-[#3525cd]' : 'text-amber-600'}`}>{icon}</span><div><p className="text-sm font-semibold text-slate-900">{title}</p><p className="mt-2 text-xs leading-5 text-slate-500">{detail}</p></div></div>)}

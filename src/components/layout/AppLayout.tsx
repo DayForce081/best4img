@@ -157,6 +157,10 @@ export default function AppLayout({
                 <span>{item}</span>
               </span>
             ))}
+            <span aria-hidden="true">|</span>
+            <a href="mailto:support@best4img.com" className="transition-colors hover:text-slate-700">
+              support@best4img.com
+            </a>
           </div>
           <div className="flex flex-wrap justify-center gap-6 text-xs text-slate-400 md:justify-end">
             <Link to={`/${locale}/guides`} className="transition-colors hover:text-slate-700">
