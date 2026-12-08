@@ -97,7 +97,10 @@ This is a static frontend app. Deploy the `dist/` output to any static hosting p
 
 ### Localized URLs and production 404s
 
-The build writes a static entry file for each published localized tool and guide.
+The build writes a static HTML entry for each published localized tool and
+guide. Cloudflare Pages serves these at the matching URL without an extension
+or trailing slash and returns the supplied `404.html` for unknown URLs. The
+production Pages project builds `dist/` from `main`; no DNS change is needed.
 On Nginx, use [the static route snippet](deploy/nginx-static-routes.conf) in
 the site's existing server block in place of the catch-all app-shell fallback.
 Keep site-specific API and asset locations, and run `nginx -t` before reload.

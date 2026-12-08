@@ -1,4 +1,5 @@
 import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
+import { dirname } from 'node:path';
 
 // Materialize the published route family for each supported locale. A
 // production static server can then distinguish deep links from missing URLs.
@@ -27,9 +28,9 @@ if (!routes.has('') || !routes.has('compress')) throw new Error('Sitemap is miss
 for (const locale of locales) {
   for (const route of routes) {
     const suffix = route ? `/${route}` : '';
-    const directory = `dist/${locale}${suffix}`;
-    await mkdir(directory, { recursive: true });
-    await writeFile(`${directory}/index.html`, html);
+    const file = `dist/${locale}${suffix}.html`;
+    await mkdir(dirname(file), { recursive: true });
+    await writeFile(file, html);
   }
 }
 console.log(`Wrote ${routes.size * locales.length} static route entry points.`);
