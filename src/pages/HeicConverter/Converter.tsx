@@ -1,7 +1,7 @@
 import { useState, useCallback, useEffect, useRef } from 'react';
 import ConverterFileRow, { type HeicEntry } from './ConverterFileRow';
 import DropZone from '../../components/ui/DropZone';
-import heic2any from 'heic2any';
+import { convertHeicToJpeg, describeError } from './heicDecode';
 import JSZip from 'jszip';
 import type { PageCopy } from '../../i18n';
 
@@ -22,7 +22,7 @@ export default function Converter({ copy }: { copy?: PageCopy['heicConverter'] }
   // ─── Queue Dispatcher ───────────────────────────────────────────────
   useEffect(() => {
     // We only process one file at a time to prevent the browser from freezing
-    // due to heavy HEIC decoding calculations in heic2any.
+    // due to heavy HEIC decoding calculations.
     if (activeProcessingRef.current.size >= 1) return;
 
     const nextWaiting = files.find((f) => f.status === 'waiting' && !activeProcessingRef.current.has(f.id));
@@ -38,17 +38,9 @@ export default function Converter({ copy }: { copy?: PageCopy['heicConverter'] }
 
     const processFile = async (entry: HeicEntry) => {
       try {
-        const resultBlob = await heic2any({
-          blob: entry.file,
-          toType: 'image/jpeg',
-          quality: quality / 100,
-        });
-
-        // heic2any might return an array if the HEIC has multiple images. We just take the first one.
-        const outputBlob = Array.isArray(resultBlob) ? resultBlob[0] : resultBlob;
-        if (!outputBlob) {
-          throw new Error('Produced empty blob.');
-        }
+        // Tries the browser's native HEIC decoder first (Safari), then heic-to (recent libheif).
+        // Multi-image HEICs yield their primary image.
+        const outputBlob = await convertHeicToJpeg(entry.file, quality / 100);
 
         const newName = entry.name.replace(/\.heic$/i, '.jpg').replace(/\.heif$/i, '.jpg');
         
@@ -87,7 +79,11 @@ export default function Converter({ copy }: { copy?: PageCopy['heicConverter'] }
         );
       } catch (err) {
         console.error('HEIC conversion failed:', err);
-        const errorMessage = err instanceof Error ? err.message : copy?.errors.failedToProcess ?? 'Processing failed';
+        // Decoders may reject with a plain object ({code, message}) instead of an Error;
+        // append the real reason to the localized message so it isn't hidden.
+        const baseMessage = copy?.errors.failedToProcess ?? 'Failed to process file';
+        const detail = describeError(err);
+        const errorMessage = detail && detail !== baseMessage ? `${baseMessage}: ${detail}` : baseMessage;
         setFiles((prev) =>
           prev.map((f) =>
             f.id === entry.id ? { ...f, status: 'error', errorMessage } : f
