@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useMemo } from 'react';
-import { Routes, Route, Navigate, useLocation, useNavigate } from 'react-router-dom';
+import { Routes, Route, useLocation, useNavigate } from 'react-router-dom';
 import { setTranslationLocale, useLocaleSection } from './localization';
 import AppLayout from './components/layout/AppLayout';
 import CompressorPage from './pages/Compressor/CompressorPage';
@@ -12,6 +12,7 @@ import ResizePage from './pages/ResizePage';
 import RotatePage from './pages/RotatePage';
 import WatermarkPage from './pages/WatermarkPage';
 import InfoPage from './pages/InfoPage';
+import NotFoundPage from './pages/NotFoundPage';
 import {
   DEFAULT_LOCALE,
   type PageCopy,
@@ -19,7 +20,6 @@ import {
   SUPPORTED_LOCALES,
   getContentLocale,
   getLocaleFromPath,
-  getLocalePath,
   getPreferredLocale,
   LOCALE_STORAGE_KEY,
 } from './i18n';
@@ -105,7 +105,7 @@ export default function App() {
 
   useEffect(() => {
     if (!locale) {
-      navigate(`/${getPreferredLocale()}`, { replace: true });
+      if (pathname === '/') navigate(`/${getPreferredLocale()}`, { replace: true });
       return;
     }
 
@@ -125,10 +125,11 @@ export default function App() {
     upsertMeta('description', routeSeo?.description || pageCopy.seo.description);
 
     const origin = window.location.origin;
-    const suffix = subPath ? `/${subPath}` : '';
+    const pageUrl = (targetLocale: SupportedLocale) =>
+      `${origin}/${targetLocale}${subPath ? `/${subPath}` : ''}`;
     upsertLink('link[rel="canonical"]', {
       rel: 'canonical',
-      href: `${origin}${getLocalePath(locale)}${suffix}`,
+      href: pageUrl(locale),
     });
 
     SUPPORTED_LOCALES.forEach((supportedLocale) => {
@@ -136,14 +137,14 @@ export default function App() {
       upsertLink(`link[rel="alternate"][hreflang="${hrefLang}"]`, {
         rel: 'alternate',
         hreflang: hrefLang,
-        href: `${origin}${getLocalePath(supportedLocale)}${suffix}`,
+        href: pageUrl(supportedLocale),
       });
     });
 
     upsertLink('link[rel="alternate"][hreflang="x-default"]', {
       rel: 'alternate',
       hreflang: 'x-default',
-      href: `${origin}${getLocalePath(DEFAULT_LOCALE)}${suffix}`,
+      href: pageUrl(DEFAULT_LOCALE),
     });
   }, [locale, pathname, pageCopy, seoPages, guidesList, navigate]);
 
@@ -156,7 +157,7 @@ export default function App() {
   };
 
   if (!locale) {
-    return null;
+    return pathname === '/' ? null : <NotFoundPage locale={getPreferredLocale()} />;
   }
 
   return (
@@ -247,7 +248,7 @@ export default function App() {
           )}
         />
       </Route>
-      <Route path="*" element={<Navigate to={`/${getPreferredLocale()}`} replace />} />
+      <Route path="*" element={<NotFoundPage locale={locale} />} />
     </Routes>
   );
 }
