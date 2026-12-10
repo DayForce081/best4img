@@ -1,11 +1,24 @@
 import { useOutletContext } from 'react-router-dom';
 import Converter from './Converter';
 import type { Locale, PageCopy } from '../../i18n';
+import ToolSeoSection from '../../components/ToolSeoSection';
+import { useLocaleSection } from '../../localization';
+import type { HeicOutputType } from './heicDecode';
 
-export default function HeicConverterPage() {
+export default function HeicConverterPage({
+  fixedFormat,
+  seoKey = 'convert-heic',
+}: {
+  fixedFormat?: HeicOutputType;
+  seoKey?: string;
+} = {}) {
   const { copy } = useOutletContext<{ copy: PageCopy; locale: Locale }>();
-  
+  const presets = useLocaleSection<Record<string, { title: string; subtitle: string }> | string>('heicPresets');
   const heicCopy = copy.heicConverter;
+  const presetKey = fixedFormat === 'image/png' ? 'png' : fixedFormat === 'image/jpeg' ? 'jpg' : null;
+  const preset = presetKey && typeof presets === 'object' ? presets[presetKey] : undefined;
+  const heroTitle = preset?.title ?? heicCopy?.heroTitle ?? 'HEIC to JPG';
+  const heroSubtitle = preset?.subtitle ?? heicCopy?.heroSubtitle ?? 'Convert Apple HEIC photos quickly';
 
   return (
     <>
@@ -13,14 +26,14 @@ export default function HeicConverterPage() {
         <div className="relative mx-auto max-w-[82rem] px-6 flex flex-col items-center">
           <div className="text-center mb-8">
             <h1 className="font-bold tracking-tighter text-slate-900 text-2xl md:text-3xl">
-              {heicCopy?.heroTitle ?? 'HEIC to JPG'}
+              {heroTitle}
             </h1>
             <p className="text-slate-500 font-medium mt-2 text-base">
-              {heicCopy?.heroSubtitle ?? 'Convert Apple HEIC photos quickly'}
+              {heroSubtitle}
             </p>
           </div>
           <div className="w-full">
-            <Converter copy={heicCopy} />
+            <Converter copy={heicCopy} fixedFormat={fixedFormat} />
           </div>
         </div>
       </section>
@@ -87,6 +100,7 @@ export default function HeicConverterPage() {
           </div>
         </section>
       </main>
+      <ToolSeoSection sectionKey={seoKey} />
     </>
   );
 }

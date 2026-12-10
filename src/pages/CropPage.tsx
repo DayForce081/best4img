@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import ToolSeoSection from '../components/ToolSeoSection';
 import { useOutletContext } from 'react-router-dom';
 import { parseGIF, decompressFrame, type ParsedGif } from 'gifuct-js';
 import { GIFEncoder, applyPalette, quantize } from 'gifenc';
@@ -470,6 +471,7 @@ export default function CropPage({ gifOnly = false }: { gifOnly?: boolean }) {
   const previewTitle = common.preview;
 
   return (
+    <>
     <main className="bg-[#f9fafc]">
       <section className="relative min-h-[500px] pt-7 pb-14">
         <div className="relative mx-auto flex max-w-[82rem] flex-col px-6">
@@ -652,5 +654,7 @@ export default function CropPage({ gifOnly = false }: { gifOnly?: boolean }) {
         </div>
       </section>
     </main>
+    <ToolSeoSection sectionKey="crop" />
+    </>
   );
 }

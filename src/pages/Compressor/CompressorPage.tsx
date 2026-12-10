@@ -2,6 +2,8 @@ import { useState, useRef } from 'react';
 import { useOutletContext } from 'react-router-dom';
 import ImageCompressor from './ImageCompressor';
 import type { Locale, PageCopy } from '../../i18n';
+import ToolSeoSection from '../../components/ToolSeoSection';
+import { useLocaleSection } from '../../localization';
 
 function ImageCompare({
   originalSrc = '/original.jpg',
@@ -191,8 +193,28 @@ function ImageCompare({
   );
 }
 
-export default function CompressorPage() {
+export default function CompressorPage({
+  acceptedOnly,
+  seoKey = 'compress',
+}: {
+  acceptedOnly?: 'image/jpeg' | 'image/png' | 'image/webp';
+  seoKey?: string;
+} = {}) {
   const { copy } = useOutletContext<{ copy: PageCopy; locale: Locale }>();
+  const preset = useLocaleSection<Record<string, { title: string; subtitle: string; drop?: string; hint?: string }> | string>('compressPresets');
+  const formatKey = acceptedOnly === 'image/jpeg' ? 'jpg' : acceptedOnly === 'image/png' ? 'png' : acceptedOnly === 'image/webp' ? 'webp' : null;
+  const presetCopy = formatKey && typeof preset === 'object' ? preset[formatKey] : undefined;
+  const heroTitle = presetCopy?.title ?? copy.compressor.heroTitle;
+  const heroSubtitle = presetCopy?.subtitle ?? copy.compressor.heroSubtitle;
+  const compressorCopy = presetCopy
+    ? {
+        ...copy.compressor,
+        heroTitle,
+        heroSubtitle,
+        dropTitle: presetCopy.drop ?? copy.compressor.dropTitle,
+        dropHint: presetCopy.hint ?? copy.compressor.dropHint,
+      }
+    : copy.compressor;
 
   return (
     <>
@@ -200,14 +222,14 @@ export default function CompressorPage() {
         <div className="relative mx-auto max-w-[82rem] px-6 flex flex-col items-center">
           <div className="text-center mb-8">
             <h1 className="font-bold tracking-tighter text-slate-900 text-2xl md:text-3xl">
-              {copy.compressor.heroTitle}
+              {heroTitle}
             </h1>
             <p className="text-slate-500 font-medium mt-2 text-base">
-              {copy.compressor.heroSubtitle}
+              {heroSubtitle}
             </p>
           </div>
           <div className="w-full">
-            <ImageCompressor variant="easy" showHero={false} copy={copy.compressor} />
+            <ImageCompressor variant="easy" showHero={false} copy={compressorCopy} acceptedOnly={acceptedOnly} />
           </div>
         </div>
       </section>
@@ -312,6 +334,7 @@ export default function CompressorPage() {
           </div>
         </section>
       </main>
+      <ToolSeoSection sectionKey={seoKey} />
     </>
   );
 }

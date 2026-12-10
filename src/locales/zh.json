@@ -14,7 +14,7 @@
         {
           "title": "本地优先的 WebAssembly 架构",
           "paragraphs": [
-            "BEST4IMG 的核心处理逻辑基于 HTML5 Canvas、OffscreenCanvas、Web Workers 以及 mozjpeg、libimagequant、oxipng、heic2any 等 WebAssembly 编解码器，直接在你的设备本地运行。",
+            "BEST4IMG 的核心处理逻辑基于 HTML5 Canvas、OffscreenCanvas、Web Workers 以及 mozjpeg、libimagequant、oxipng、heic-to (libheif) 等 WebAssembly 编解码器，直接在你的设备本地运行。",
             "图片运算在浏览器标签页内完成，不会为了执行常规压缩、裁剪或格式转换而把原图上传到远程服务器。"
           ]
         },
@@ -332,12 +332,12 @@
           "title": "支撑这套 HEIC 转 JPG 流程的核心能力。",
           "cards": [
             {
-              "title": "heic2any 与 WebAssembly 解码",
-              "body": "HEIC 文件使用苹果的 HEIF 容器与 HEVC（H.265）编码。heic2any 库通过浏览器内的 WebAssembly 编译解码器，将这种私有格式转换为标准图像数据，无需调用任何原生系统接口。"
+              "title": "优先原生解码，必要时回退到新版 libheif",
+              "body": "BEST4IMG 会先尝试浏览器自带的 HEIC 解码（例如 Safari）。失败时再按需加载 heic-to（基于 libheif 1.23.x），以处理较新的 iPhone HEIC（网格图、增益图、10-bit），全过程都在当前标签页完成。"
             },
             {
               "title": "单文件顺序处理",
-              "body": "HEIC 解码比 PNG 或 JPEG 解码消耗更多 CPU。每次只处理一个文件，可以避免主线程过载，在批量转换过程中保持页面的流畅响应。"
+              "body": "HEIC 解码比 PNG/JPEG 更吃 CPU。一次只处理一张，批量转换时页面仍能保持流畅。"
             }
           ]
         }
@@ -351,7 +351,8 @@
         "orientationHint": "按照片显示方向输出。",
         "metadata": "元数据",
         "metadataRemoved": "自动清除",
-        "metadataHint": "EXIF 和 GPS 信息不会复制到 JPG。"
+        "metadataHint": "EXIF 和 GPS 信息不会复制到 JPG。",
+        "format": "输出格式"
       }
     },
     "compressor": {
@@ -623,7 +624,10 @@
     "ui": {
       "summary": "{{count}} 张图片将转换为 {{format}}。",
       "fixedTitle": "图片转 {{format}}",
-      "fixedSubtitle": "上传 JPG、PNG 或 WebP 图片，自动批量转换为 {{format}}。"
+      "fixedSubtitle": "上传 JPG、PNG 或 WebP 图片，自动批量转换为 {{format}}。",
+      "pairTitle": "{{from}} 转 {{to}}",
+      "pairSubtitle": "上传 {{from}} 图片，在浏览器本地转换为 {{to}}。",
+      "pairDropHint": "仅 {{format}}，最多 50 个文件，单个不超过 10MB"
     }
   },
   "gif-compress": {
@@ -1500,6 +1504,54 @@
     "guides": {
       "title": "图片优化与格式实用指南 | BEST4IMG",
       "description": "深入浅出的图片压缩技巧、JPG/PNG/WebP 格式对比、HEIC 转换与动图优化教程。"
+    },
+    "convert/image-to-webp": {
+      "title": "图片转 WebP | BEST4IMG",
+      "description": "在浏览器本地将 JPG、PNG 转为 WebP，支持批量下载 ZIP，无需上传。"
+    },
+    "convert/webp-to-jpg": {
+      "title": "WebP 转 JPG | BEST4IMG",
+      "description": "在浏览器本地将 WebP 转为兼容性更好的 JPG，文件不上传服务器。"
+    },
+    "convert/png-to-jpg": {
+      "title": "PNG 转 JPG | BEST4IMG",
+      "description": "在浏览器本地将 PNG 转为 JPG，透明区域会变为白色。"
+    },
+    "convert/jpg-to-png": {
+      "title": "JPG 转 PNG | BEST4IMG",
+      "description": "在浏览器本地将 JPG 转为无损 PNG，支持批量处理。"
+    },
+    "convert/jpg-to-webp": {
+      "title": "JPG 转 WebP | BEST4IMG",
+      "description": "在浏览器本地将 JPG 转为更小的 WebP，适合网站加速。"
+    },
+    "convert/png-to-webp": {
+      "title": "PNG 转 WebP | BEST4IMG",
+      "description": "在浏览器本地将 PNG 转为 WebP，尽量保持画质。"
+    },
+    "convert/webp-to-png": {
+      "title": "WebP 转 PNG | BEST4IMG",
+      "description": "在浏览器本地将 WebP 转为 PNG，方便不支持 WebP 的工具使用。"
+    },
+    "convert/heic-to-jpg": {
+      "title": "HEIC 转 JPG | BEST4IMG",
+      "description": "在浏览器本地将 iPhone HEIC/HEIF 照片转为 JPG，隐私安全不上传。"
+    },
+    "convert/heic-to-png": {
+      "title": "HEIC 转 PNG | BEST4IMG",
+      "description": "在浏览器本地将 Apple HEIC 照片转为 PNG，无需上传服务器。"
+    },
+    "compress/jpg": {
+      "title": "压缩 JPG 图片 | BEST4IMG",
+      "description": "在浏览器本地压缩 JPG/JPEG 照片，使用 WebAssembly 编码器，不上传文件。"
+    },
+    "compress/png": {
+      "title": "压缩 PNG 图片 | BEST4IMG",
+      "description": "在浏览器本地缩小 PNG 体积，支持调色板量化与 oxipng。"
+    },
+    "compress/webp": {
+      "title": "压缩 WebP 图片 | BEST4IMG",
+      "description": "在浏览器本地优化 WebP，让文件更小、页面更快。"
     }
   },
   "guides": {
@@ -1612,7 +1664,7 @@
           {
             "heading": "为什么推荐本地浏览器转码",
             "paragraphs": [
-              "个人证件或家庭照片上传到不明服务器存在隐私风险。使用基于 WebAssembly（如 heic2any）的本地工具，可在标签页内直接解码并自动修正旋转方向。"
+              "个人证件或家庭照片上传到不明服务器存在隐私风险。使用基于 WebAssembly（如 heic-to）的本地工具，可在标签页内直接解码并自动修正旋转方向。"
             ]
           }
         ],
@@ -1737,5 +1789,794 @@
         ]
       }
     ]
+  },
+  "toolSeo": {
+    "convert": {
+      "howToTitle": "如何把 图片 转成 其他格式",
+      "howToSteps": [
+        "点击上传区域或把 图片 文件拖进页面。",
+        "BEST4IMG 会在浏览器本地把文件转成 其他格式。",
+        "可单独下载，也可打包成 ZIP。"
+      ],
+      "faqTitle": "常见问题",
+      "faqs": [
+        {
+          "q": "图片 转 其他格式 收费吗？",
+          "a": "不收费。转换在浏览器本地完成，也无需注册。"
+        },
+        {
+          "q": "图片会上传到服务器吗？",
+          "a": "不会。文件留在你的设备上，使用浏览器 Canvas 与 WebAssembly 处理。"
+        },
+        {
+          "q": "一次能转多少张？",
+          "a": "格式转换最多 50 张，单文件不超过 10MB。"
+        },
+        {
+          "q": "支持哪些格式？",
+          "a": "输入和输出支持 JPG、PNG、WebP。"
+        }
+      ],
+      "relatedTitle": "相关工具",
+      "related": [
+        {
+          "label": "格式转换",
+          "href": "convert"
+        },
+        {
+          "label": "图片压缩",
+          "href": "compress"
+        },
+        {
+          "label": "JPG / PNG / WebP 指南",
+          "href": "guides/jpg-vs-png-vs-webp"
+        }
+      ]
+    },
+    "convert/image-to-jpg": {
+      "howToTitle": "如何把 图片 转成 JPG",
+      "howToSteps": [
+        "点击上传区域或把 图片 文件拖进页面。",
+        "BEST4IMG 会在浏览器本地把文件转成 JPG。",
+        "可单独下载，也可打包成 ZIP。"
+      ],
+      "faqTitle": "常见问题",
+      "faqs": [
+        {
+          "q": "图片 转 JPG 收费吗？",
+          "a": "不收费。转换在浏览器本地完成，也无需注册。"
+        },
+        {
+          "q": "图片会上传到服务器吗？",
+          "a": "不会。文件留在你的设备上，使用浏览器 Canvas 与 WebAssembly 处理。"
+        },
+        {
+          "q": "一次能转多少张？",
+          "a": "格式转换最多 50 张，单文件不超过 10MB。"
+        },
+        {
+          "q": "透明背景怎么办？",
+          "a": "导出 JPG 时透明像素会填充为白色。"
+        }
+      ],
+      "relatedTitle": "相关工具",
+      "related": [
+        {
+          "label": "格式转换",
+          "href": "convert"
+        },
+        {
+          "label": "图片压缩",
+          "href": "compress"
+        },
+        {
+          "label": "JPG / PNG / WebP 指南",
+          "href": "guides/jpg-vs-png-vs-webp"
+        }
+      ]
+    },
+    "convert/image-to-png": {
+      "howToTitle": "如何把 图片 转成 PNG",
+      "howToSteps": [
+        "点击上传区域或把 图片 文件拖进页面。",
+        "BEST4IMG 会在浏览器本地把文件转成 PNG。",
+        "可单独下载，也可打包成 ZIP。"
+      ],
+      "faqTitle": "常见问题",
+      "faqs": [
+        {
+          "q": "图片 转 PNG 收费吗？",
+          "a": "不收费。转换在浏览器本地完成，也无需注册。"
+        },
+        {
+          "q": "图片会上传到服务器吗？",
+          "a": "不会。文件留在你的设备上，使用浏览器 Canvas 与 WebAssembly 处理。"
+        },
+        {
+          "q": "一次能转多少张？",
+          "a": "格式转换最多 50 张，单文件不超过 10MB。"
+        }
+      ],
+      "relatedTitle": "相关工具",
+      "related": [
+        {
+          "label": "格式转换",
+          "href": "convert"
+        },
+        {
+          "label": "图片压缩",
+          "href": "compress"
+        },
+        {
+          "label": "JPG / PNG / WebP 指南",
+          "href": "guides/jpg-vs-png-vs-webp"
+        }
+      ]
+    },
+    "convert/image-to-webp": {
+      "howToTitle": "如何把 图片 转成 WebP",
+      "howToSteps": [
+        "点击上传区域或把 图片 文件拖进页面。",
+        "BEST4IMG 会在浏览器本地把文件转成 WebP。",
+        "可单独下载，也可打包成 ZIP。"
+      ],
+      "faqTitle": "常见问题",
+      "faqs": [
+        {
+          "q": "图片 转 WebP 收费吗？",
+          "a": "不收费。转换在浏览器本地完成，也无需注册。"
+        },
+        {
+          "q": "图片会上传到服务器吗？",
+          "a": "不会。文件留在你的设备上，使用浏览器 Canvas 与 WebAssembly 处理。"
+        },
+        {
+          "q": "一次能转多少张？",
+          "a": "格式转换最多 50 张，单文件不超过 10MB。"
+        }
+      ],
+      "relatedTitle": "相关工具",
+      "related": [
+        {
+          "label": "格式转换",
+          "href": "convert"
+        },
+        {
+          "label": "图片压缩",
+          "href": "compress"
+        },
+        {
+          "label": "JPG / PNG / WebP 指南",
+          "href": "guides/jpg-vs-png-vs-webp"
+        }
+      ]
+    },
+    "convert/webp-to-jpg": {
+      "howToTitle": "如何把 WebP 转成 JPG",
+      "howToSteps": [
+        "点击上传区域或把 WebP 文件拖进页面。",
+        "BEST4IMG 会在浏览器本地把文件转成 JPG。",
+        "可单独下载，也可打包成 ZIP。"
+      ],
+      "faqTitle": "常见问题",
+      "faqs": [
+        {
+          "q": "WebP 转 JPG 收费吗？",
+          "a": "不收费。转换在浏览器本地完成，也无需注册。"
+        },
+        {
+          "q": "图片会上传到服务器吗？",
+          "a": "不会。文件留在你的设备上，使用浏览器 Canvas 与 WebAssembly 处理。"
+        },
+        {
+          "q": "一次能转多少张？",
+          "a": "格式转换最多 50 张，单文件不超过 10MB。"
+        }
+      ],
+      "relatedTitle": "相关工具",
+      "related": [
+        {
+          "label": "格式转换",
+          "href": "convert"
+        },
+        {
+          "label": "图片压缩",
+          "href": "compress"
+        },
+        {
+          "label": "JPG / PNG / WebP 指南",
+          "href": "guides/jpg-vs-png-vs-webp"
+        }
+      ]
+    },
+    "convert/png-to-jpg": {
+      "howToTitle": "如何把 PNG 转成 JPG",
+      "howToSteps": [
+        "点击上传区域或把 PNG 文件拖进页面。",
+        "BEST4IMG 会在浏览器本地把文件转成 JPG。",
+        "可单独下载，也可打包成 ZIP。"
+      ],
+      "faqTitle": "常见问题",
+      "faqs": [
+        {
+          "q": "PNG 转 JPG 收费吗？",
+          "a": "不收费。转换在浏览器本地完成，也无需注册。"
+        },
+        {
+          "q": "图片会上传到服务器吗？",
+          "a": "不会。文件留在你的设备上，使用浏览器 Canvas 与 WebAssembly 处理。"
+        },
+        {
+          "q": "一次能转多少张？",
+          "a": "格式转换最多 50 张，单文件不超过 10MB。"
+        },
+        {
+          "q": "PNG 透明度会保留吗？",
+          "a": "不会。JPG 没有透明通道，透明区域会变成白色。"
+        }
+      ],
+      "relatedTitle": "相关工具",
+      "related": [
+        {
+          "label": "格式转换",
+          "href": "convert"
+        },
+        {
+          "label": "图片压缩",
+          "href": "compress"
+        },
+        {
+          "label": "JPG / PNG / WebP 指南",
+          "href": "guides/jpg-vs-png-vs-webp"
+        }
+      ]
+    },
+    "convert/jpg-to-png": {
+      "howToTitle": "如何把 JPG 转成 PNG",
+      "howToSteps": [
+        "点击上传区域或把 JPG 文件拖进页面。",
+        "BEST4IMG 会在浏览器本地把文件转成 PNG。",
+        "可单独下载，也可打包成 ZIP。"
+      ],
+      "faqTitle": "常见问题",
+      "faqs": [
+        {
+          "q": "JPG 转 PNG 收费吗？",
+          "a": "不收费。转换在浏览器本地完成，也无需注册。"
+        },
+        {
+          "q": "图片会上传到服务器吗？",
+          "a": "不会。文件留在你的设备上，使用浏览器 Canvas 与 WebAssembly 处理。"
+        },
+        {
+          "q": "一次能转多少张？",
+          "a": "格式转换最多 50 张，单文件不超过 10MB。"
+        }
+      ],
+      "relatedTitle": "相关工具",
+      "related": [
+        {
+          "label": "格式转换",
+          "href": "convert"
+        },
+        {
+          "label": "图片压缩",
+          "href": "compress"
+        },
+        {
+          "label": "JPG / PNG / WebP 指南",
+          "href": "guides/jpg-vs-png-vs-webp"
+        }
+      ]
+    },
+    "convert/jpg-to-webp": {
+      "howToTitle": "如何把 JPG 转成 WebP",
+      "howToSteps": [
+        "点击上传区域或把 JPG 文件拖进页面。",
+        "BEST4IMG 会在浏览器本地把文件转成 WebP。",
+        "可单独下载，也可打包成 ZIP。"
+      ],
+      "faqTitle": "常见问题",
+      "faqs": [
+        {
+          "q": "JPG 转 WebP 收费吗？",
+          "a": "不收费。转换在浏览器本地完成，也无需注册。"
+        },
+        {
+          "q": "图片会上传到服务器吗？",
+          "a": "不会。文件留在你的设备上，使用浏览器 Canvas 与 WebAssembly 处理。"
+        },
+        {
+          "q": "一次能转多少张？",
+          "a": "格式转换最多 50 张，单文件不超过 10MB。"
+        }
+      ],
+      "relatedTitle": "相关工具",
+      "related": [
+        {
+          "label": "格式转换",
+          "href": "convert"
+        },
+        {
+          "label": "图片压缩",
+          "href": "compress"
+        },
+        {
+          "label": "JPG / PNG / WebP 指南",
+          "href": "guides/jpg-vs-png-vs-webp"
+        }
+      ]
+    },
+    "convert/png-to-webp": {
+      "howToTitle": "如何把 PNG 转成 WebP",
+      "howToSteps": [
+        "点击上传区域或把 PNG 文件拖进页面。",
+        "BEST4IMG 会在浏览器本地把文件转成 WebP。",
+        "可单独下载，也可打包成 ZIP。"
+      ],
+      "faqTitle": "常见问题",
+      "faqs": [
+        {
+          "q": "PNG 转 WebP 收费吗？",
+          "a": "不收费。转换在浏览器本地完成，也无需注册。"
+        },
+        {
+          "q": "图片会上传到服务器吗？",
+          "a": "不会。文件留在你的设备上，使用浏览器 Canvas 与 WebAssembly 处理。"
+        },
+        {
+          "q": "一次能转多少张？",
+          "a": "格式转换最多 50 张，单文件不超过 10MB。"
+        }
+      ],
+      "relatedTitle": "相关工具",
+      "related": [
+        {
+          "label": "格式转换",
+          "href": "convert"
+        },
+        {
+          "label": "图片压缩",
+          "href": "compress"
+        },
+        {
+          "label": "JPG / PNG / WebP 指南",
+          "href": "guides/jpg-vs-png-vs-webp"
+        }
+      ]
+    },
+    "convert/webp-to-png": {
+      "howToTitle": "如何把 WebP 转成 PNG",
+      "howToSteps": [
+        "点击上传区域或把 WebP 文件拖进页面。",
+        "BEST4IMG 会在浏览器本地把文件转成 PNG。",
+        "可单独下载，也可打包成 ZIP。"
+      ],
+      "faqTitle": "常见问题",
+      "faqs": [
+        {
+          "q": "WebP 转 PNG 收费吗？",
+          "a": "不收费。转换在浏览器本地完成，也无需注册。"
+        },
+        {
+          "q": "图片会上传到服务器吗？",
+          "a": "不会。文件留在你的设备上，使用浏览器 Canvas 与 WebAssembly 处理。"
+        },
+        {
+          "q": "一次能转多少张？",
+          "a": "格式转换最多 50 张，单文件不超过 10MB。"
+        }
+      ],
+      "relatedTitle": "相关工具",
+      "related": [
+        {
+          "label": "格式转换",
+          "href": "convert"
+        },
+        {
+          "label": "图片压缩",
+          "href": "compress"
+        },
+        {
+          "label": "JPG / PNG / WebP 指南",
+          "href": "guides/jpg-vs-png-vs-webp"
+        }
+      ]
+    },
+    "convert-heic": {
+      "howToTitle": "如何把 HEIC 转成 JPG 或 PNG",
+      "howToSteps": [
+        "把 iPhone 的 HEIC/HEIF 照片拖进页面（最多 50 张，单张 50MB）。",
+        "选择 JPG 或 PNG。JPG 可调节质量。",
+        "下载单张或打包 ZIP。"
+      ],
+      "faqTitle": "常见问题",
+      "faqs": [
+        {
+          "q": "为什么有些软件打不开我的 iPhone 照片？",
+          "a": "很多应用和网站仍默认 JPG/PNG。HEIC 体积小，但在 Apple 设备外兼容性较差。"
+        },
+        {
+          "q": "转换会上传照片吗？",
+          "a": "不会。先尝试浏览器原生解码，失败后再用基于新版 libheif 的 heic-to 回退方案，全程在本地完成。"
+        },
+        {
+          "q": "会保留 EXIF / GPS 吗？",
+          "a": "导出文件不会复制 EXIF 或 GPS，有助于保护位置隐私。"
+        },
+        {
+          "q": "可以转成 PNG 吗？",
+          "a": "可以。在输出设置里选 PNG，或打开 HEIC 转 PNG 专页。"
+        }
+      ],
+      "relatedTitle": "相关工具",
+      "related": [
+        {
+          "label": "HEIC 转 PNG",
+          "href": "convert/heic-to-png"
+        },
+        {
+          "label": "图片压缩",
+          "href": "compress"
+        },
+        {
+          "label": "HEIC 指南",
+          "href": "guides/understanding-heic-and-converting-iphone-photos"
+        }
+      ]
+    },
+    "convert/heic-to-jpg": {
+      "howToTitle": "如何把 HEIC 转成 JPG",
+      "howToSteps": [
+        "添加 .heic 或 .heif 照片。",
+        "按需调整 JPG 质量。",
+        "下载 JPG 或批量 ZIP。"
+      ],
+      "faqTitle": "常见问题",
+      "faqs": [
+        {
+          "q": "HEIC 转 JPG 免费吗？",
+          "a": "免费，本地处理，无需账号。"
+        },
+        {
+          "q": "方向会不会歪？",
+          "a": "会按容器 / EXIF 显示方向自动校正。"
+        },
+        {
+          "q": "保留 GPS 吗？",
+          "a": "不保留，导出会移除元数据。"
+        }
+      ],
+      "relatedTitle": "相关工具",
+      "related": [
+        {
+          "label": "HEIC 转 PNG",
+          "href": "convert/heic-to-png"
+        },
+        {
+          "label": "压缩 JPG",
+          "href": "compress/jpg"
+        },
+        {
+          "label": "HEIC 指南",
+          "href": "guides/understanding-heic-and-converting-iphone-photos"
+        }
+      ]
+    },
+    "convert/heic-to-png": {
+      "howToTitle": "如何把 HEIC 转成 PNG",
+      "howToSteps": [
+        "拖入 HEIC/HEIF 文件。",
+        "等待浏览器本地解码。",
+        "下载 PNG 或 ZIP。"
+      ],
+      "faqTitle": "常见问题",
+      "faqs": [
+        {
+          "q": "什么时候选 PNG 而不是 JPG？",
+          "a": "需要无损或继续编辑时选 PNG；日常分享、更小体积选 JPG。"
+        },
+        {
+          "q": "会上传吗？",
+          "a": "不会，全程在设备本地完成。"
+        },
+        {
+          "q": "实况照片怎么处理？",
+          "a": "会导出 HEIC 容器中的主静态图。"
+        }
+      ],
+      "relatedTitle": "相关工具",
+      "related": [
+        {
+          "label": "HEIC 转 JPG",
+          "href": "convert/heic-to-jpg"
+        },
+        {
+          "label": "压缩 PNG",
+          "href": "compress/png"
+        },
+        {
+          "label": "HEIC 指南",
+          "href": "guides/understanding-heic-and-converting-iphone-photos"
+        }
+      ]
+    },
+    "compress": {
+      "howToTitle": "如何压缩 JPG/PNG/WebP 图片",
+      "howToSteps": [
+        "把 JPG/PNG/WebP 文件拖到页面或从本地选择。",
+        "选择智能优化或自定义质量。",
+        "下载单张结果或打包 ZIP。"
+      ],
+      "faqTitle": "常见问题",
+      "faqs": [
+        {
+          "q": "压缩 JPG/PNG/WebP 会不会很糊？",
+          "a": "智能模式会在体积和观感之间平衡。需要更接近无损时，可提高质量。"
+        },
+        {
+          "q": "文件会上传吗？",
+          "a": "不会。压缩在浏览器内用 WebAssembly 完成。"
+        },
+        {
+          "q": "有数量限制吗？",
+          "a": "每批最多 50 个文件，单个不超过 10MB。"
+        }
+      ],
+      "relatedTitle": "相关工具",
+      "related": [
+        {
+          "label": "图片压缩",
+          "href": "compress"
+        },
+        {
+          "label": "格式转换",
+          "href": "convert"
+        },
+        {
+          "label": "网站性能指南",
+          "href": "guides/compress-images-for-core-web-vitals"
+        }
+      ]
+    },
+    "compress/jpg": {
+      "howToTitle": "如何压缩 JPG 图片",
+      "howToSteps": [
+        "把 JPG 文件拖到页面或从本地选择。",
+        "选择智能优化或自定义质量。",
+        "下载单张结果或打包 ZIP。"
+      ],
+      "faqTitle": "常见问题",
+      "faqs": [
+        {
+          "q": "压缩 JPG 会不会很糊？",
+          "a": "智能模式会在体积和观感之间平衡。需要更接近无损时，可提高质量。"
+        },
+        {
+          "q": "文件会上传吗？",
+          "a": "不会。压缩在浏览器内用 WebAssembly 完成。"
+        },
+        {
+          "q": "有数量限制吗？",
+          "a": "每批最多 50 个文件，单个不超过 10MB。"
+        }
+      ],
+      "relatedTitle": "相关工具",
+      "related": [
+        {
+          "label": "图片压缩",
+          "href": "compress"
+        },
+        {
+          "label": "格式转换",
+          "href": "convert"
+        },
+        {
+          "label": "网站性能指南",
+          "href": "guides/compress-images-for-core-web-vitals"
+        }
+      ]
+    },
+    "compress/png": {
+      "howToTitle": "如何压缩 PNG 图片",
+      "howToSteps": [
+        "把 PNG 文件拖到页面或从本地选择。",
+        "选择智能优化或自定义质量。",
+        "下载单张结果或打包 ZIP。"
+      ],
+      "faqTitle": "常见问题",
+      "faqs": [
+        {
+          "q": "压缩 PNG 会不会很糊？",
+          "a": "智能模式会在体积和观感之间平衡。需要更接近无损时，可提高质量。"
+        },
+        {
+          "q": "文件会上传吗？",
+          "a": "不会。压缩在浏览器内用 WebAssembly 完成。"
+        },
+        {
+          "q": "有数量限制吗？",
+          "a": "每批最多 50 个文件，单个不超过 10MB。"
+        }
+      ],
+      "relatedTitle": "相关工具",
+      "related": [
+        {
+          "label": "图片压缩",
+          "href": "compress"
+        },
+        {
+          "label": "格式转换",
+          "href": "convert"
+        },
+        {
+          "label": "网站性能指南",
+          "href": "guides/compress-images-for-core-web-vitals"
+        }
+      ]
+    },
+    "compress/webp": {
+      "howToTitle": "如何压缩 WebP 图片",
+      "howToSteps": [
+        "把 WebP 文件拖到页面或从本地选择。",
+        "选择智能优化或自定义质量。",
+        "下载单张结果或打包 ZIP。"
+      ],
+      "faqTitle": "常见问题",
+      "faqs": [
+        {
+          "q": "压缩 WebP 会不会很糊？",
+          "a": "智能模式会在体积和观感之间平衡。需要更接近无损时，可提高质量。"
+        },
+        {
+          "q": "文件会上传吗？",
+          "a": "不会。压缩在浏览器内用 WebAssembly 完成。"
+        },
+        {
+          "q": "有数量限制吗？",
+          "a": "每批最多 50 个文件，单个不超过 10MB。"
+        }
+      ],
+      "relatedTitle": "相关工具",
+      "related": [
+        {
+          "label": "图片压缩",
+          "href": "compress"
+        },
+        {
+          "label": "格式转换",
+          "href": "convert"
+        },
+        {
+          "label": "网站性能指南",
+          "href": "guides/compress-images-for-core-web-vitals"
+        }
+      ]
+    },
+    "compress/svg": {
+      "howToTitle": "如何压缩 SVG",
+      "howToSteps": [
+        "选择 SVG 文件。",
+        "在本地优化精简标记。",
+        "下载优化后的 SVG。"
+      ],
+      "faqTitle": "常见问题",
+      "faqs": [
+        {
+          "q": "压缩后外观会变吗？",
+          "a": "优化会去掉冗余数据，并尽量保持路径与观感。"
+        },
+        {
+          "q": "会上传吗？",
+          "a": "不会。"
+        }
+      ],
+      "relatedTitle": "相关工具",
+      "related": [
+        {
+          "label": "图片压缩",
+          "href": "compress"
+        },
+        {
+          "label": "格式转换",
+          "href": "convert"
+        }
+      ]
+    },
+    "resize": {
+      "howToTitle": "如何调整图片尺寸",
+      "howToSteps": [
+        "上传 JPG、PNG、WebP 或 GIF。",
+        "选择百分比、精确尺寸或最长边模式。",
+        "下载结果。"
+      ],
+      "faqTitle": "常见问题",
+      "faqs": [
+        {
+          "q": "能改动图 GIF 吗？",
+          "a": "可以，使用「调整 GIF 尺寸」并保留帧时序。"
+        },
+        {
+          "q": "文件会离开设备吗？",
+          "a": "不会，本地处理。"
+        }
+      ],
+      "relatedTitle": "相关工具",
+      "related": [
+        {
+          "label": "裁剪图片",
+          "href": "crop"
+        },
+        {
+          "label": "图片压缩",
+          "href": "compress"
+        }
+      ]
+    },
+    "crop": {
+      "howToTitle": "如何裁剪图片",
+      "howToSteps": [
+        "在裁剪器中打开图片。",
+        "拖动裁剪框或选择比例。",
+        "导出裁剪结果。"
+      ],
+      "faqTitle": "常见问题",
+      "faqs": [
+        {
+          "q": "能裁剪 GIF 吗？",
+          "a": "可以，使用「裁剪 GIF」处理每一帧。"
+        },
+        {
+          "q": "裁剪私密吗？",
+          "a": "是，图片在本地处理。"
+        }
+      ],
+      "relatedTitle": "相关工具",
+      "related": [
+        {
+          "label": "头像裁剪",
+          "href": "avatar-crop"
+        },
+        {
+          "label": "证件照裁剪",
+          "href": "id-photo-crop"
+        }
+      ]
+    }
+  },
+  "notFound": {
+    "title": "页面不存在",
+    "body": "这个地址没有对应页面。回首页找你需要的图片工具吧。",
+    "home": "返回首页"
+  },
+  "compressPresets": {
+    "jpg": {
+      "title": "压缩 JPG 图片",
+      "subtitle": "在浏览器本地缩小 JPG/JPEG 体积",
+      "drop": "拖放或选择 JPG 文件",
+      "hint": "仅 JPG/JPEG，最多 50 个，单个不超过 10MB"
+    },
+    "png": {
+      "title": "压缩 PNG 图片",
+      "subtitle": "用 WebAssembly 在本地优化 PNG",
+      "drop": "拖放或选择 PNG 文件",
+      "hint": "仅 PNG，最多 50 个，单个不超过 10MB"
+    },
+    "webp": {
+      "title": "压缩 WebP 图片",
+      "subtitle": "本地压缩 WebP，无需上传",
+      "drop": "拖放或选择 WebP 文件",
+      "hint": "仅 WebP，最多 50 个，单个不超过 10MB"
+    }
+  },
+  "heicPresets": {
+    "jpg": {
+      "title": "HEIC 转 JPG",
+      "subtitle": "在浏览器本地把 Apple HEIC 转为 JPG"
+    },
+    "png": {
+      "title": "HEIC 转 PNG",
+      "subtitle": "在浏览器本地把 Apple HEIC 转为 PNG"
+    }
   }
 }

@@ -327,12 +327,12 @@
           "title": "支撐這套 HEIC 轉 JPG 流程的核心能力。",
           "cards": [
             {
-              "title": "heic2any 與 WebAssembly 解碼",
-              "body": "HEIC 檔案使用蘋果的 HEIF 容器與 HEVC（H.265）編碼。heic2any 函式庫透過瀏覽器內的 WebAssembly 編譯解碼器，將這種私有格式轉換為標準影像資料，無需呼叫任何原生系統介面。"
+              "title": "優先原生解碼，必要時回退到新版 libheif",
+              "body": "BEST4IMG 會先嘗試瀏覽器原生 HEIC 解碼（例如 Safari）。失敗時再按需載入 heic-to（基於 libheif 1.23.x），以處理較新的 iPhone HEIC（網格圖、增益圖、10-bit），全程在目前分頁完成。"
             },
             {
-              "title": "依序處理單一檔案",
-              "body": "HEIC 解碼比 PNG 或 JPEG 解碼消耗更多 CPU。每次只處理一個檔案，可以避免主執行緒過載，在批次轉換過程中保持頁面的流暢回應。"
+              "title": "單檔順序處理",
+              "body": "HEIC 解碼比 PNG/JPEG 更吃 CPU。一次只處理一張，批量轉換時頁面仍能保持流暢。"
             }
           ]
         }
@@ -1360,5 +1360,40 @@
     "forward": "正序",
     "reverse": "倒序",
     "pingPong": "往返"
+  },
+  "seoPages": {
+    "home": {
+      "title": "BEST4IMG | 免費本地圖片工具",
+      "description": "在瀏覽器本地壓縮、調整大小、裁剪、轉換與編輯圖片和 GIF，無需上傳。"
+    },
+    "compress": {
+      "title": "圖片壓縮（JPG、PNG、WebP）| BEST4IMG",
+      "description": "在瀏覽器以 WebAssembly 編碼器本地壓縮 JPG、PNG、WebP。"
+    },
+    "convert-heic": {
+      "title": "HEIC 轉 JPG／PNG | BEST4IMG",
+      "description": "在瀏覽器本地將 iPhone HEIC/HEIF 轉成 JPG 或 PNG。"
+    },
+    "convert": {
+      "title": "圖片格式轉換（JPG、PNG、WebP）| BEST4IMG",
+      "description": "在瀏覽器本地於 JPG、PNG、WebP 之間轉換。"
+    },
+    "resize": {
+      "title": "線上調整圖片尺寸 | BEST4IMG",
+      "description": "在瀏覽器調整 JPG、PNG、WebP 與動態 GIF 尺寸。"
+    },
+    "crop": {
+      "title": "裁剪圖片與比例 | BEST4IMG",
+      "description": "在瀏覽器依自訂尺寸或社群比例裁剪照片。"
+    },
+    "guides": {
+      "title": "圖片優化指南 | BEST4IMG",
+      "description": "壓縮、格式、HEIC 與網站效能的實用教學。"
+    }
+  },
+  "notFound": {
+    "title": "找不到頁面",
+    "body": "這個網址沒有對應頁面。回首頁尋找你需要的圖片工具。",
+    "home": "返回首頁"
   }
 }

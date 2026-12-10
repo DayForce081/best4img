@@ -14,7 +14,7 @@
         {
           "title": "Local-first WebAssembly architecture",
           "paragraphs": [
-            "Image processing on BEST4IMG runs directly on your device using modern browser APIs including HTML5 Canvas, OffscreenCanvas, Web Workers, and WebAssembly codecs such as mozjpeg, libimagequant, oxipng, and heic2any.",
+            "Image processing on BEST4IMG runs directly on your device using modern browser APIs including HTML5 Canvas, OffscreenCanvas, Web Workers, and WebAssembly codecs such as mozjpeg, libimagequant, oxipng, and heic-to (libheif).",
             "Because the heavy computation happens locally in your browser tab, your photos are not uploaded to remote servers just to be resized, cropped, or compressed."
           ]
         },
@@ -332,12 +332,12 @@
           "title": "The technical layer behind the HEIC conversion pipeline.",
           "cards": [
             {
-              "title": "heic2any with WebAssembly Decoding",
-              "body": "HEIC files use Apple's HEIF container with HEVC (H.265) encoding. The heic2any library runs a WebAssembly-compiled decoder entirely in the browser to turn that proprietary format into standard image data without needing a native OS call."
+              "title": "Native decode first, modern libheif fallback",
+              "body": "BEST4IMG tries the browser’s native HEIC decoder first (for example Safari). If that fails, it loads heic-to on demand — powered by libheif 1.23.x — to handle recent iPhone HEICs with grid images, gain maps, and 10-bit color, entirely in your tab."
             },
             {
-              "title": "Single-File Sequential Processing",
-              "body": "HEIC decoding is significantly more CPU-intensive than decoding PNG or JPEG. Processing files one at a time avoids saturating the main thread and keeps the page responsive while your batch is being converted."
+              "title": "Single-file sequential processing",
+              "body": "HEIC decoding is more CPU-intensive than PNG or JPEG. Processing one file at a time keeps the page responsive while a batch converts."
             }
           ]
         }
@@ -351,7 +351,8 @@
         "orientationHint": "Uses the displayed shooting orientation.",
         "metadata": "Metadata",
         "metadataRemoved": "Removed automatically",
-        "metadataHint": "EXIF and GPS data are not copied to the JPG."
+        "metadataHint": "EXIF and GPS data are not copied to the JPG.",
+        "format": "Output format"
       }
     },
     "compressor": {
@@ -623,7 +624,10 @@
     "ui": {
       "summary": "{{count}} image(s) will convert to {{format}}.",
       "fixedTitle": "Convert Images to {{format}}",
-      "fixedSubtitle": "Upload JPG, PNG, or WebP images and automatically convert them to {{format}}."
+      "fixedSubtitle": "Upload JPG, PNG, or WebP images and automatically convert them to {{format}}.",
+      "pairTitle": "{{from}} to {{to}}",
+      "pairSubtitle": "Upload {{from}} images and convert them to {{to}} locally in your browser.",
+      "pairDropHint": "{{format}} only, up to 50 files, max 10MB each"
     }
   },
   "gif-compress": {
@@ -1500,6 +1504,54 @@
     "guides": {
       "title": "Image Optimization & Format Guides | BEST4IMG",
       "description": "Practical tutorials on image compression, JPG vs PNG vs WebP, HEIC conversion, GIF optimization, and web performance."
+    },
+    "convert/image-to-webp": {
+      "title": "Convert Images to WebP | BEST4IMG",
+      "description": "Convert JPG and PNG images to modern WebP format locally in your browser with batch ZIP download."
+    },
+    "convert/webp-to-jpg": {
+      "title": "Convert WebP to JPG | BEST4IMG",
+      "description": "Convert WebP images to widely compatible JPG files locally in your browser. No uploads."
+    },
+    "convert/png-to-jpg": {
+      "title": "Convert PNG to JPG | BEST4IMG",
+      "description": "Convert PNG images to JPG locally in your browser. Transparent areas become white."
+    },
+    "convert/jpg-to-png": {
+      "title": "Convert JPG to PNG | BEST4IMG",
+      "description": "Convert JPG photos to lossless PNG locally in your browser with batch download."
+    },
+    "convert/jpg-to-webp": {
+      "title": "Convert JPG to WebP | BEST4IMG",
+      "description": "Convert JPG images to smaller WebP files locally in your browser for faster websites."
+    },
+    "convert/png-to-webp": {
+      "title": "Convert PNG to WebP | BEST4IMG",
+      "description": "Convert PNG images to WebP locally in your browser while keeping visual quality high."
+    },
+    "convert/webp-to-png": {
+      "title": "Convert WebP to PNG | BEST4IMG",
+      "description": "Convert WebP images to PNG locally in your browser for tools that need PNG."
+    },
+    "convert/heic-to-jpg": {
+      "title": "HEIC to JPG Converter | BEST4IMG",
+      "description": "Convert iPhone HEIC/HEIF photos to JPG locally in your browser. Private, no uploads."
+    },
+    "convert/heic-to-png": {
+      "title": "HEIC to PNG Converter | BEST4IMG",
+      "description": "Convert Apple HEIC photos to PNG locally in your browser with no server uploads."
+    },
+    "compress/jpg": {
+      "title": "Compress JPG Images Online | BEST4IMG",
+      "description": "Compress JPG/JPEG photos locally in your browser with WebAssembly codecs. No uploads."
+    },
+    "compress/png": {
+      "title": "Compress PNG Images Online | BEST4IMG",
+      "description": "Shrink PNG file size locally in your browser with palette quantization and oxipng."
+    },
+    "compress/webp": {
+      "title": "Compress WebP Images Online | BEST4IMG",
+      "description": "Optimize WebP images locally in your browser for smaller files and faster pages."
     }
   },
   "guides": {
@@ -1615,7 +1667,7 @@
           {
             "heading": "Converting locally for privacy",
             "paragraphs": [
-              "Instead of uploading personal family or travel photos to remote conversion servers, browser-based WebAssembly decoders (such as heic2any) convert HEIC to JPG directly inside your browser tab with EXIF orientation corrected automatically."
+              "Instead of uploading personal family or travel photos to remote conversion servers, browser-based decoding (native HEIC support when available, otherwise heic-to / libheif) convert HEIC to JPG directly inside your browser tab with EXIF orientation corrected automatically."
             ]
           }
         ],
@@ -1741,5 +1793,794 @@
         ]
       }
     ]
+  },
+  "toolSeo": {
+    "convert": {
+      "howToTitle": "How to convert images to another format",
+      "howToSteps": [
+        "Click the drop zone or drag your images file(s) into the page.",
+        "BEST4IMG converts each file to another format entirely in your browser.",
+        "Download individual results or grab everything as a ZIP."
+      ],
+      "faqTitle": "FAQ",
+      "faqs": [
+        {
+          "q": "Is images to another format conversion free?",
+          "a": "Yes. BEST4IMG runs conversion locally in your browser at no cost and without an account."
+        },
+        {
+          "q": "Do my images get uploaded?",
+          "a": "No. Files stay on your device. Processing uses Canvas and WebAssembly in the browser tab."
+        },
+        {
+          "q": "How many files can I convert at once?",
+          "a": "Up to 50 images per batch, with a 10MB limit per file for format conversion."
+        },
+        {
+          "q": "Which formats are supported?",
+          "a": "Input and output support JPG, PNG, and WebP."
+        }
+      ],
+      "relatedTitle": "Related tools",
+      "related": [
+        {
+          "label": "Format Converter",
+          "href": "convert"
+        },
+        {
+          "label": "Image Compressor",
+          "href": "compress"
+        },
+        {
+          "label": "JPG vs PNG vs WebP guide",
+          "href": "guides/jpg-vs-png-vs-webp"
+        }
+      ]
+    },
+    "convert/image-to-jpg": {
+      "howToTitle": "How to convert images to JPG",
+      "howToSteps": [
+        "Click the drop zone or drag your images file(s) into the page.",
+        "BEST4IMG converts each file to JPG entirely in your browser.",
+        "Download individual results or grab everything as a ZIP."
+      ],
+      "faqTitle": "FAQ",
+      "faqs": [
+        {
+          "q": "Is images to JPG conversion free?",
+          "a": "Yes. BEST4IMG runs conversion locally in your browser at no cost and without an account."
+        },
+        {
+          "q": "Do my images get uploaded?",
+          "a": "No. Files stay on your device. Processing uses Canvas and WebAssembly in the browser tab."
+        },
+        {
+          "q": "How many files can I convert at once?",
+          "a": "Up to 50 images per batch, with a 10MB limit per file for format conversion."
+        },
+        {
+          "q": "What happens to transparency?",
+          "a": "Transparent pixels are filled with white when exporting to JPG."
+        }
+      ],
+      "relatedTitle": "Related tools",
+      "related": [
+        {
+          "label": "Format Converter",
+          "href": "convert"
+        },
+        {
+          "label": "Image Compressor",
+          "href": "compress"
+        },
+        {
+          "label": "JPG vs PNG vs WebP guide",
+          "href": "guides/jpg-vs-png-vs-webp"
+        }
+      ]
+    },
+    "convert/image-to-png": {
+      "howToTitle": "How to convert images to PNG",
+      "howToSteps": [
+        "Click the drop zone or drag your images file(s) into the page.",
+        "BEST4IMG converts each file to PNG entirely in your browser.",
+        "Download individual results or grab everything as a ZIP."
+      ],
+      "faqTitle": "FAQ",
+      "faqs": [
+        {
+          "q": "Is images to PNG conversion free?",
+          "a": "Yes. BEST4IMG runs conversion locally in your browser at no cost and without an account."
+        },
+        {
+          "q": "Do my images get uploaded?",
+          "a": "No. Files stay on your device. Processing uses Canvas and WebAssembly in the browser tab."
+        },
+        {
+          "q": "How many files can I convert at once?",
+          "a": "Up to 50 images per batch, with a 10MB limit per file for format conversion."
+        }
+      ],
+      "relatedTitle": "Related tools",
+      "related": [
+        {
+          "label": "Format Converter",
+          "href": "convert"
+        },
+        {
+          "label": "Image Compressor",
+          "href": "compress"
+        },
+        {
+          "label": "JPG vs PNG vs WebP guide",
+          "href": "guides/jpg-vs-png-vs-webp"
+        }
+      ]
+    },
+    "convert/image-to-webp": {
+      "howToTitle": "How to convert images to WebP",
+      "howToSteps": [
+        "Click the drop zone or drag your images file(s) into the page.",
+        "BEST4IMG converts each file to WebP entirely in your browser.",
+        "Download individual results or grab everything as a ZIP."
+      ],
+      "faqTitle": "FAQ",
+      "faqs": [
+        {
+          "q": "Is images to WebP conversion free?",
+          "a": "Yes. BEST4IMG runs conversion locally in your browser at no cost and without an account."
+        },
+        {
+          "q": "Do my images get uploaded?",
+          "a": "No. Files stay on your device. Processing uses Canvas and WebAssembly in the browser tab."
+        },
+        {
+          "q": "How many files can I convert at once?",
+          "a": "Up to 50 images per batch, with a 10MB limit per file for format conversion."
+        }
+      ],
+      "relatedTitle": "Related tools",
+      "related": [
+        {
+          "label": "Format Converter",
+          "href": "convert"
+        },
+        {
+          "label": "Image Compressor",
+          "href": "compress"
+        },
+        {
+          "label": "JPG vs PNG vs WebP guide",
+          "href": "guides/jpg-vs-png-vs-webp"
+        }
+      ]
+    },
+    "convert/webp-to-jpg": {
+      "howToTitle": "How to convert WebP to JPG",
+      "howToSteps": [
+        "Click the drop zone or drag your WebP file(s) into the page.",
+        "BEST4IMG converts each file to JPG entirely in your browser.",
+        "Download individual results or grab everything as a ZIP."
+      ],
+      "faqTitle": "FAQ",
+      "faqs": [
+        {
+          "q": "Is WebP to JPG conversion free?",
+          "a": "Yes. BEST4IMG runs conversion locally in your browser at no cost and without an account."
+        },
+        {
+          "q": "Do my images get uploaded?",
+          "a": "No. Files stay on your device. Processing uses Canvas and WebAssembly in the browser tab."
+        },
+        {
+          "q": "How many files can I convert at once?",
+          "a": "Up to 50 images per batch, with a 10MB limit per file for format conversion."
+        }
+      ],
+      "relatedTitle": "Related tools",
+      "related": [
+        {
+          "label": "Format Converter",
+          "href": "convert"
+        },
+        {
+          "label": "Image Compressor",
+          "href": "compress"
+        },
+        {
+          "label": "JPG vs PNG vs WebP guide",
+          "href": "guides/jpg-vs-png-vs-webp"
+        }
+      ]
+    },
+    "convert/png-to-jpg": {
+      "howToTitle": "How to convert PNG to JPG",
+      "howToSteps": [
+        "Click the drop zone or drag your PNG file(s) into the page.",
+        "BEST4IMG converts each file to JPG entirely in your browser.",
+        "Download individual results or grab everything as a ZIP."
+      ],
+      "faqTitle": "FAQ",
+      "faqs": [
+        {
+          "q": "Is PNG to JPG conversion free?",
+          "a": "Yes. BEST4IMG runs conversion locally in your browser at no cost and without an account."
+        },
+        {
+          "q": "Do my images get uploaded?",
+          "a": "No. Files stay on your device. Processing uses Canvas and WebAssembly in the browser tab."
+        },
+        {
+          "q": "How many files can I convert at once?",
+          "a": "Up to 50 images per batch, with a 10MB limit per file for format conversion."
+        },
+        {
+          "q": "Will PNG transparency be kept?",
+          "a": "No. JPG has no alpha channel, so transparent areas become white."
+        }
+      ],
+      "relatedTitle": "Related tools",
+      "related": [
+        {
+          "label": "Format Converter",
+          "href": "convert"
+        },
+        {
+          "label": "Image Compressor",
+          "href": "compress"
+        },
+        {
+          "label": "JPG vs PNG vs WebP guide",
+          "href": "guides/jpg-vs-png-vs-webp"
+        }
+      ]
+    },
+    "convert/jpg-to-png": {
+      "howToTitle": "How to convert JPG to PNG",
+      "howToSteps": [
+        "Click the drop zone or drag your JPG file(s) into the page.",
+        "BEST4IMG converts each file to PNG entirely in your browser.",
+        "Download individual results or grab everything as a ZIP."
+      ],
+      "faqTitle": "FAQ",
+      "faqs": [
+        {
+          "q": "Is JPG to PNG conversion free?",
+          "a": "Yes. BEST4IMG runs conversion locally in your browser at no cost and without an account."
+        },
+        {
+          "q": "Do my images get uploaded?",
+          "a": "No. Files stay on your device. Processing uses Canvas and WebAssembly in the browser tab."
+        },
+        {
+          "q": "How many files can I convert at once?",
+          "a": "Up to 50 images per batch, with a 10MB limit per file for format conversion."
+        }
+      ],
+      "relatedTitle": "Related tools",
+      "related": [
+        {
+          "label": "Format Converter",
+          "href": "convert"
+        },
+        {
+          "label": "Image Compressor",
+          "href": "compress"
+        },
+        {
+          "label": "JPG vs PNG vs WebP guide",
+          "href": "guides/jpg-vs-png-vs-webp"
+        }
+      ]
+    },
+    "convert/jpg-to-webp": {
+      "howToTitle": "How to convert JPG to WebP",
+      "howToSteps": [
+        "Click the drop zone or drag your JPG file(s) into the page.",
+        "BEST4IMG converts each file to WebP entirely in your browser.",
+        "Download individual results or grab everything as a ZIP."
+      ],
+      "faqTitle": "FAQ",
+      "faqs": [
+        {
+          "q": "Is JPG to WebP conversion free?",
+          "a": "Yes. BEST4IMG runs conversion locally in your browser at no cost and without an account."
+        },
+        {
+          "q": "Do my images get uploaded?",
+          "a": "No. Files stay on your device. Processing uses Canvas and WebAssembly in the browser tab."
+        },
+        {
+          "q": "How many files can I convert at once?",
+          "a": "Up to 50 images per batch, with a 10MB limit per file for format conversion."
+        }
+      ],
+      "relatedTitle": "Related tools",
+      "related": [
+        {
+          "label": "Format Converter",
+          "href": "convert"
+        },
+        {
+          "label": "Image Compressor",
+          "href": "compress"
+        },
+        {
+          "label": "JPG vs PNG vs WebP guide",
+          "href": "guides/jpg-vs-png-vs-webp"
+        }
+      ]
+    },
+    "convert/png-to-webp": {
+      "howToTitle": "How to convert PNG to WebP",
+      "howToSteps": [
+        "Click the drop zone or drag your PNG file(s) into the page.",
+        "BEST4IMG converts each file to WebP entirely in your browser.",
+        "Download individual results or grab everything as a ZIP."
+      ],
+      "faqTitle": "FAQ",
+      "faqs": [
+        {
+          "q": "Is PNG to WebP conversion free?",
+          "a": "Yes. BEST4IMG runs conversion locally in your browser at no cost and without an account."
+        },
+        {
+          "q": "Do my images get uploaded?",
+          "a": "No. Files stay on your device. Processing uses Canvas and WebAssembly in the browser tab."
+        },
+        {
+          "q": "How many files can I convert at once?",
+          "a": "Up to 50 images per batch, with a 10MB limit per file for format conversion."
+        }
+      ],
+      "relatedTitle": "Related tools",
+      "related": [
+        {
+          "label": "Format Converter",
+          "href": "convert"
+        },
+        {
+          "label": "Image Compressor",
+          "href": "compress"
+        },
+        {
+          "label": "JPG vs PNG vs WebP guide",
+          "href": "guides/jpg-vs-png-vs-webp"
+        }
+      ]
+    },
+    "convert/webp-to-png": {
+      "howToTitle": "How to convert WebP to PNG",
+      "howToSteps": [
+        "Click the drop zone or drag your WebP file(s) into the page.",
+        "BEST4IMG converts each file to PNG entirely in your browser.",
+        "Download individual results or grab everything as a ZIP."
+      ],
+      "faqTitle": "FAQ",
+      "faqs": [
+        {
+          "q": "Is WebP to PNG conversion free?",
+          "a": "Yes. BEST4IMG runs conversion locally in your browser at no cost and without an account."
+        },
+        {
+          "q": "Do my images get uploaded?",
+          "a": "No. Files stay on your device. Processing uses Canvas and WebAssembly in the browser tab."
+        },
+        {
+          "q": "How many files can I convert at once?",
+          "a": "Up to 50 images per batch, with a 10MB limit per file for format conversion."
+        }
+      ],
+      "relatedTitle": "Related tools",
+      "related": [
+        {
+          "label": "Format Converter",
+          "href": "convert"
+        },
+        {
+          "label": "Image Compressor",
+          "href": "compress"
+        },
+        {
+          "label": "JPG vs PNG vs WebP guide",
+          "href": "guides/jpg-vs-png-vs-webp"
+        }
+      ]
+    },
+    "convert-heic": {
+      "howToTitle": "How to convert HEIC to JPG or PNG",
+      "howToSteps": [
+        "Drop iPhone HEIC/HEIF photos onto the page (up to 50 files, 50MB each).",
+        "Pick JPG or PNG output. For JPG, adjust quality if needed.",
+        "Download each converted photo or save the whole batch as a ZIP."
+      ],
+      "faqTitle": "FAQ",
+      "faqs": [
+        {
+          "q": "Why won’t some apps open my iPhone photos?",
+          "a": "Many apps and websites still expect JPG or PNG. HEIC is efficient but less compatible outside Apple devices."
+        },
+        {
+          "q": "Does conversion upload my photos?",
+          "a": "No. Decoding happens in your browser with a native decode attempt first, then a modern libheif-based fallback (heic-to)."
+        },
+        {
+          "q": "Is EXIF / GPS kept?",
+          "a": "Output files do not copy EXIF or GPS metadata, which helps protect location privacy."
+        },
+        {
+          "q": "Can I convert HEIC to PNG?",
+          "a": "Yes. Choose PNG in output settings, or open the dedicated HEIC to PNG page."
+        }
+      ],
+      "relatedTitle": "Related tools",
+      "related": [
+        {
+          "label": "HEIC to PNG",
+          "href": "convert/heic-to-png"
+        },
+        {
+          "label": "Image Compressor",
+          "href": "compress"
+        },
+        {
+          "label": "HEIC guide",
+          "href": "guides/understanding-heic-and-converting-iphone-photos"
+        }
+      ]
+    },
+    "convert/heic-to-jpg": {
+      "howToTitle": "How to convert HEIC to JPG",
+      "howToSteps": [
+        "Add your .heic or .heif photos.",
+        "Adjust JPG quality if you want a smaller file.",
+        "Download the JPG results or a ZIP of the batch."
+      ],
+      "faqTitle": "FAQ",
+      "faqs": [
+        {
+          "q": "Is HEIC to JPG free on BEST4IMG?",
+          "a": "Yes. Everything runs locally in the browser with no account required."
+        },
+        {
+          "q": "Will orientation be correct?",
+          "a": "Yes. Orientation is corrected automatically from the image container / EXIF display orientation."
+        },
+        {
+          "q": "Do you keep GPS data?",
+          "a": "No. Metadata is removed from the exported JPG."
+        }
+      ],
+      "relatedTitle": "Related tools",
+      "related": [
+        {
+          "label": "HEIC to PNG",
+          "href": "convert/heic-to-png"
+        },
+        {
+          "label": "Compress JPG",
+          "href": "compress/jpg"
+        },
+        {
+          "label": "HEIC guide",
+          "href": "guides/understanding-heic-and-converting-iphone-photos"
+        }
+      ]
+    },
+    "convert/heic-to-png": {
+      "howToTitle": "How to convert HEIC to PNG",
+      "howToSteps": [
+        "Drop HEIC/HEIF files onto the converter.",
+        "Wait for each photo to decode locally in your browser.",
+        "Download the PNG files individually or as a ZIP."
+      ],
+      "faqTitle": "FAQ",
+      "faqs": [
+        {
+          "q": "When should I choose PNG over JPG?",
+          "a": "Choose PNG when you need a lossless raster or will edit further. Choose JPG for everyday sharing and smaller files."
+        },
+        {
+          "q": "Are photos uploaded?",
+          "a": "No. Conversion stays on your device."
+        },
+        {
+          "q": "What about Live Photos?",
+          "a": "BEST4IMG exports the primary still image from the HEIC container."
+        }
+      ],
+      "relatedTitle": "Related tools",
+      "related": [
+        {
+          "label": "HEIC to JPG",
+          "href": "convert/heic-to-jpg"
+        },
+        {
+          "label": "Compress PNG",
+          "href": "compress/png"
+        },
+        {
+          "label": "HEIC guide",
+          "href": "guides/understanding-heic-and-converting-iphone-photos"
+        }
+      ]
+    },
+    "compress": {
+      "howToTitle": "How to compress JPG/PNG/WebP images",
+      "howToSteps": [
+        "Drop your JPG/PNG/WebP files onto the page or select them from disk.",
+        "Choose Optimal quality or set a custom quality level.",
+        "Download the compressed files individually or as a ZIP archive."
+      ],
+      "faqTitle": "FAQ",
+      "faqs": [
+        {
+          "q": "Will compressing JPG/PNG/WebP reduce quality a lot?",
+          "a": "Optimal mode targets a strong size reduction while keeping visual quality high. You can raise quality if you need a near-lossless result."
+        },
+        {
+          "q": "Are files uploaded to a server?",
+          "a": "No. Compression runs with WebAssembly codecs inside your browser."
+        },
+        {
+          "q": "Is there a file limit?",
+          "a": "You can compress up to 50 files per batch, max 10MB each."
+        }
+      ],
+      "relatedTitle": "Related tools",
+      "related": [
+        {
+          "label": "Image Compressor",
+          "href": "compress"
+        },
+        {
+          "label": "Format Converter",
+          "href": "convert"
+        },
+        {
+          "label": "Core Web Vitals guide",
+          "href": "guides/compress-images-for-core-web-vitals"
+        }
+      ]
+    },
+    "compress/jpg": {
+      "howToTitle": "How to compress JPG images",
+      "howToSteps": [
+        "Drop your JPG files onto the page or select them from disk.",
+        "Choose Optimal quality or set a custom quality level.",
+        "Download the compressed files individually or as a ZIP archive."
+      ],
+      "faqTitle": "FAQ",
+      "faqs": [
+        {
+          "q": "Will compressing JPG reduce quality a lot?",
+          "a": "Optimal mode targets a strong size reduction while keeping visual quality high. You can raise quality if you need a near-lossless result."
+        },
+        {
+          "q": "Are files uploaded to a server?",
+          "a": "No. Compression runs with WebAssembly codecs inside your browser."
+        },
+        {
+          "q": "Is there a file limit?",
+          "a": "You can compress up to 50 files per batch, max 10MB each."
+        }
+      ],
+      "relatedTitle": "Related tools",
+      "related": [
+        {
+          "label": "Image Compressor",
+          "href": "compress"
+        },
+        {
+          "label": "Format Converter",
+          "href": "convert"
+        },
+        {
+          "label": "Core Web Vitals guide",
+          "href": "guides/compress-images-for-core-web-vitals"
+        }
+      ]
+    },
+    "compress/png": {
+      "howToTitle": "How to compress PNG images",
+      "howToSteps": [
+        "Drop your PNG files onto the page or select them from disk.",
+        "Choose Optimal quality or set a custom quality level.",
+        "Download the compressed files individually or as a ZIP archive."
+      ],
+      "faqTitle": "FAQ",
+      "faqs": [
+        {
+          "q": "Will compressing PNG reduce quality a lot?",
+          "a": "Optimal mode targets a strong size reduction while keeping visual quality high. You can raise quality if you need a near-lossless result."
+        },
+        {
+          "q": "Are files uploaded to a server?",
+          "a": "No. Compression runs with WebAssembly codecs inside your browser."
+        },
+        {
+          "q": "Is there a file limit?",
+          "a": "You can compress up to 50 files per batch, max 10MB each."
+        }
+      ],
+      "relatedTitle": "Related tools",
+      "related": [
+        {
+          "label": "Image Compressor",
+          "href": "compress"
+        },
+        {
+          "label": "Format Converter",
+          "href": "convert"
+        },
+        {
+          "label": "Core Web Vitals guide",
+          "href": "guides/compress-images-for-core-web-vitals"
+        }
+      ]
+    },
+    "compress/webp": {
+      "howToTitle": "How to compress WebP images",
+      "howToSteps": [
+        "Drop your WebP files onto the page or select them from disk.",
+        "Choose Optimal quality or set a custom quality level.",
+        "Download the compressed files individually or as a ZIP archive."
+      ],
+      "faqTitle": "FAQ",
+      "faqs": [
+        {
+          "q": "Will compressing WebP reduce quality a lot?",
+          "a": "Optimal mode targets a strong size reduction while keeping visual quality high. You can raise quality if you need a near-lossless result."
+        },
+        {
+          "q": "Are files uploaded to a server?",
+          "a": "No. Compression runs with WebAssembly codecs inside your browser."
+        },
+        {
+          "q": "Is there a file limit?",
+          "a": "You can compress up to 50 files per batch, max 10MB each."
+        }
+      ],
+      "relatedTitle": "Related tools",
+      "related": [
+        {
+          "label": "Image Compressor",
+          "href": "compress"
+        },
+        {
+          "label": "Format Converter",
+          "href": "convert"
+        },
+        {
+          "label": "Core Web Vitals guide",
+          "href": "guides/compress-images-for-core-web-vitals"
+        }
+      ]
+    },
+    "compress/svg": {
+      "howToTitle": "How to compress SVG files",
+      "howToSteps": [
+        "Select one or more SVG files.",
+        "Let BEST4IMG minify and optimize the markup locally.",
+        "Download the optimized SVG output."
+      ],
+      "faqTitle": "FAQ",
+      "faqs": [
+        {
+          "q": "Will SVG compression change how it looks?",
+          "a": "Optimization removes redundant data while aiming to preserve visual paths and appearance."
+        },
+        {
+          "q": "Is SVG uploaded?",
+          "a": "No. Processing stays in your browser."
+        }
+      ],
+      "relatedTitle": "Related tools",
+      "related": [
+        {
+          "label": "Image Compressor",
+          "href": "compress"
+        },
+        {
+          "label": "Format Converter",
+          "href": "convert"
+        }
+      ]
+    },
+    "resize": {
+      "howToTitle": "How to resize images",
+      "howToSteps": [
+        "Upload JPG, PNG, WebP, or GIF files.",
+        "Choose percentage, exact size, or longest-side mode.",
+        "Download the resized results."
+      ],
+      "faqTitle": "FAQ",
+      "faqs": [
+        {
+          "q": "Can I resize animated GIFs?",
+          "a": "Yes. Open Resize GIF or enable GIF mode to keep frame timing."
+        },
+        {
+          "q": "Do files leave my device?",
+          "a": "No. Resizing runs locally in the browser."
+        }
+      ],
+      "relatedTitle": "Related tools",
+      "related": [
+        {
+          "label": "Crop Images",
+          "href": "crop"
+        },
+        {
+          "label": "Image Compressor",
+          "href": "compress"
+        }
+      ]
+    },
+    "crop": {
+      "howToTitle": "How to crop images",
+      "howToSteps": [
+        "Open an image in the cropper.",
+        "Drag the crop box or pick an aspect ratio.",
+        "Export the cropped result."
+      ],
+      "faqTitle": "FAQ",
+      "faqs": [
+        {
+          "q": "Can I crop GIFs?",
+          "a": "Yes. Use the Crop GIF tool to crop every frame."
+        },
+        {
+          "q": "Is cropping private?",
+          "a": "Yes. Images are processed locally."
+        }
+      ],
+      "relatedTitle": "Related tools",
+      "related": [
+        {
+          "label": "Avatar Crop",
+          "href": "avatar-crop"
+        },
+        {
+          "label": "ID Photo Crop",
+          "href": "id-photo-crop"
+        }
+      ]
+    }
+  },
+  "notFound": {
+    "title": "Page not found",
+    "body": "This page does not exist. Head back to the homepage to find the image tool you need.",
+    "home": "Back to homepage"
+  },
+  "compressPresets": {
+    "jpg": {
+      "title": "Compress JPG Images",
+      "subtitle": "Shrink JPG/JPEG file size locally in your browser",
+      "drop": "Drop or select JPG files",
+      "hint": "JPG/JPEG only, up to 50 files, max 10MB each"
+    },
+    "png": {
+      "title": "Compress PNG Images",
+      "subtitle": "Optimize PNG files locally with WebAssembly codecs",
+      "drop": "Drop or select PNG files",
+      "hint": "PNG only, up to 50 files, max 10MB each"
+    },
+    "webp": {
+      "title": "Compress WebP Images",
+      "subtitle": "Make WebP files smaller without uploading them",
+      "drop": "Drop or select WebP files",
+      "hint": "WebP only, up to 50 files, max 10MB each"
+    }
+  },
+  "heicPresets": {
+    "jpg": {
+      "title": "HEIC to JPG Converter",
+      "subtitle": "Convert Apple HEIC photos to JPG locally in your browser"
+    },
+    "png": {
+      "title": "HEIC to PNG Converter",
+      "subtitle": "Convert Apple HEIC photos to PNG locally in your browser"
+    }
   }
 }

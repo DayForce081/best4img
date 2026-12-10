@@ -43,6 +43,7 @@ interface ImageCompressorProps {
   showHero?: boolean;
   copy?: PageCopy['compressor'];
   svgOnly?: boolean;
+  acceptedOnly?: 'image/jpeg' | 'image/png' | 'image/webp';
 }
 
 export default function ImageCompressor({
@@ -50,6 +51,7 @@ export default function ImageCompressor({
   showHero = true,
   copy,
   svgOnly = false,
+  acceptedOnly,
 }: ImageCompressorProps) {
   const [files, setFiles] = useState<FileEntry[]>([]);
   const [useOptimal, setUseOptimal] = useState(true);
@@ -60,7 +62,7 @@ export default function ImageCompressor({
   const progressTimersRef = useRef<Map<string, number>>(new Map());
   const progressTargetsRef = useRef<Map<string, number>>(new Map());
   const isEasy = variant === 'easy';
-  const acceptedTypes = svgOnly ? SVG_TYPES : ACCEPTED_TYPES;
+  const acceptedTypes = svgOnly ? SVG_TYPES : acceptedOnly ? [acceptedOnly] : ACCEPTED_TYPES;
   const accept = acceptedTypes.join(',');
 
   const stopPseudoProgress = useCallback((id: string) => {

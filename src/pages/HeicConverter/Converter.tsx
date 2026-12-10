@@ -1,7 +1,7 @@
 import { useState, useCallback, useEffect, useRef } from 'react';
 import ConverterFileRow, { type HeicEntry } from './ConverterFileRow';
 import DropZone from '../../components/ui/DropZone';
-import { convertHeicToJpeg, describeError } from './heicDecode';
+import { convertHeic, describeError, type HeicOutputType } from './heicDecode';
 import JSZip from 'jszip';
 import type { PageCopy } from '../../i18n';
 
@@ -13,9 +13,16 @@ function nextId(): string {
   return `heic-${++idCounter}-${Date.now()}`;
 }
 
-export default function Converter({ copy }: { copy?: PageCopy['heicConverter'] }) {
+export default function Converter({
+  copy,
+  fixedFormat,
+}: {
+  copy?: PageCopy['heicConverter'];
+  fixedFormat?: HeicOutputType;
+}) {
   const [files, setFiles] = useState<HeicEntry[]>([]);
   const [quality, setQuality] = useState(90);
+  const [outputType, setOutputType] = useState<HeicOutputType>(fixedFormat ?? 'image/jpeg');
   // Use a ref to ensure we don't dispatch multiple processing streams
   const activeProcessingRef = useRef<Set<string>>(new Set());
 
@@ -40,9 +47,9 @@ export default function Converter({ copy }: { copy?: PageCopy['heicConverter'] }
       try {
         // Tries the browser's native HEIC decoder first (Safari), then heic-to (recent libheif).
         // Multi-image HEICs yield their primary image.
-        const outputBlob = await convertHeicToJpeg(entry.file, quality / 100);
-
-        const newName = entry.name.replace(/\.heic$/i, '.jpg').replace(/\.heif$/i, '.jpg');
+        const outputBlob = await convertHeic(entry.file, quality / 100, outputType);
+        const ext = outputType === 'image/png' ? '.png' : '.jpg';
+        const newName = entry.name.replace(/\.heic$/i, ext).replace(/\.heif$/i, ext);
         
         // Read dimensions from the output blob
         const dimensions = await new Promise<{width: number, height: number}>((resolve) => {
@@ -96,9 +103,9 @@ export default function Converter({ copy }: { copy?: PageCopy['heicConverter'] }
       }
     };
 
-    // Use setTimeout to ensure the UI updates to 'converting' before the main thread hits heic2any
+    // Use setTimeout to ensure the UI updates to 'converting' before the main thread hits heic-to
     setTimeout(() => processFile(nextWaiting), 50);
-  }, [files, copy, quality]);
+  }, [files, copy, quality, outputType]);
 
   // ─── Cleanup Object URLs ──────────────────────────────────────────
   useEffect(() => {
@@ -219,6 +226,31 @@ export default function Converter({ copy }: { copy?: PageCopy['heicConverter'] }
       <aside className="rounded-xl border border-slate-200 bg-white p-5">
           <h3 className="text-base font-bold text-slate-900">{copy?.settings.title ?? 'Output settings'}</h3>
           <div className="mt-5 space-y-5">
+            {!fixedFormat && (
+              <div>
+                <p className="text-sm font-bold text-slate-600">{(copy?.settings as { format?: string } | undefined)?.format ?? 'Output format'}</p>
+                <div className="mt-2 grid grid-cols-2 gap-2">
+                  {([
+                    ['image/jpeg', copy?.formatJpg ?? 'JPG'],
+                    ['image/png', copy?.formatPng ?? 'PNG'],
+                  ] as const).map(([value, label]) => (
+                    <button
+                      key={value}
+                      type="button"
+                      onClick={() => setOutputType(value)}
+                      className={`rounded-lg border px-3 py-2 text-sm font-bold transition-colors ${
+                        outputType === value
+                          ? 'border-indigo-600 bg-indigo-50 text-indigo-700'
+                          : 'border-slate-200 bg-white text-slate-600 hover:border-slate-300'
+                      }`}
+                    >
+                      {label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+            {outputType === 'image/jpeg' && (
             <div>
               <div className="flex items-center justify-between gap-4">
                 <span className="text-sm font-bold text-slate-600">{copy?.settings.quality ?? 'JPG quality'}</span>
@@ -227,6 +259,7 @@ export default function Converter({ copy }: { copy?: PageCopy['heicConverter'] }
               <input type="range" min={60} max={100} step={1} value={quality} onChange={(event) => setQuality(Number(event.target.value))} className="mt-3 w-full accent-[#3525cd]" />
               <p className="mt-1 text-xs leading-5 text-slate-400">{copy?.settings.qualityHint ?? 'Higher quality creates a larger JPG.'}</p>
             </div>
+            )}
             <div>
               <p className="text-sm font-bold text-slate-600">{copy?.settings.orientation ?? 'Orientation'}</p>
               <div className="mt-2 flex h-10 items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3 text-xs font-bold text-slate-600">

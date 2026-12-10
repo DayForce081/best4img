@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useMemo } from 'react';
-import { Routes, Route, Navigate, useLocation, useNavigate } from 'react-router-dom';
+import { Routes, Route, useLocation, useNavigate } from 'react-router-dom';
 import { setTranslationLocale, useLocaleSection } from './localization';
 import AppLayout from './components/layout/AppLayout';
 import CompressorPage from './pages/Compressor/CompressorPage';
@@ -12,6 +12,7 @@ import ResizePage from './pages/ResizePage';
 import RotatePage from './pages/RotatePage';
 import WatermarkPage from './pages/WatermarkPage';
 import InfoPage from './pages/InfoPage';
+import NotFoundPage from './pages/NotFoundPage';
 import {
   DEFAULT_LOCALE,
   type PageCopy,
@@ -77,6 +78,16 @@ function upsertMeta(name: string, content: string) {
   element.content = content;
 }
 
+function upsertMetaProperty(property: string, content: string) {
+  let element = document.head.querySelector<HTMLMetaElement>(`meta[property="${property}"]`);
+  if (!element) {
+    element = document.createElement('meta');
+    element.setAttribute('property', property);
+    document.head.appendChild(element);
+  }
+  element.content = content;
+}
+
 function upsertLink(
   selector: string,
   attributes: Record<string, string>
@@ -121,15 +132,27 @@ export default function App() {
 
     document.documentElement.lang = getDocumentLang(locale);
     document.documentElement.dir = 'ltr';
-    document.title = routeSeo?.title || pageCopy.seo.title;
-    upsertMeta('description', routeSeo?.description || pageCopy.seo.description);
+    const title = routeSeo?.title || pageCopy.seo.title;
+    const description = routeSeo?.description || pageCopy.seo.description;
+    document.title = title;
+    upsertMeta('description', description);
 
     const origin = window.location.origin;
     const suffix = subPath ? `/${subPath}` : '';
+    const canonical = `${origin}${getLocalePath(locale)}${suffix}`;
     upsertLink('link[rel="canonical"]', {
       rel: 'canonical',
-      href: `${origin}${getLocalePath(locale)}${suffix}`,
+      href: canonical,
     });
+
+    upsertMetaProperty('og:type', 'website');
+    upsertMetaProperty('og:site_name', 'BEST4IMG');
+    upsertMetaProperty('og:title', title);
+    upsertMetaProperty('og:description', description);
+    upsertMetaProperty('og:url', canonical);
+    upsertMeta('twitter:card', 'summary_large_image');
+    upsertMeta('twitter:title', title);
+    upsertMeta('twitter:description', description);
 
     SUPPORTED_LOCALES.forEach((supportedLocale) => {
       const hrefLang = getHrefLang(supportedLocale);
@@ -183,7 +206,19 @@ export default function App() {
         <Route path="convert" element={<FormatConverterPage />} />
         <Route path="convert/image-to-jpg" element={<FormatConverterPage fixedFormat="image/jpeg" />} />
         <Route path="convert/image-to-png" element={<FormatConverterPage fixedFormat="image/png" />} />
+        <Route path="convert/image-to-webp" element={<FormatConverterPage fixedFormat="image/webp" />} />
+        <Route path="convert/webp-to-jpg" element={<FormatConverterPage fixedFormat="image/jpeg" fixedSource="image/webp" seoKey="convert/webp-to-jpg" />} />
+        <Route path="convert/png-to-jpg" element={<FormatConverterPage fixedFormat="image/jpeg" fixedSource="image/png" seoKey="convert/png-to-jpg" />} />
+        <Route path="convert/jpg-to-png" element={<FormatConverterPage fixedFormat="image/png" fixedSource="image/jpeg" seoKey="convert/jpg-to-png" />} />
+        <Route path="convert/jpg-to-webp" element={<FormatConverterPage fixedFormat="image/webp" fixedSource="image/jpeg" seoKey="convert/jpg-to-webp" />} />
+        <Route path="convert/png-to-webp" element={<FormatConverterPage fixedFormat="image/webp" fixedSource="image/png" seoKey="convert/png-to-webp" />} />
+        <Route path="convert/webp-to-png" element={<FormatConverterPage fixedFormat="image/png" fixedSource="image/webp" seoKey="convert/webp-to-png" />} />
+        <Route path="convert/heic-to-jpg" element={<HeicConverterPage fixedFormat="image/jpeg" seoKey="convert/heic-to-jpg" />} />
+        <Route path="convert/heic-to-png" element={<HeicConverterPage fixedFormat="image/png" seoKey="convert/heic-to-png" />} />
         <Route path="convert-heic" element={<HeicConverterPage />} />
+        <Route path="compress/jpg" element={<CompressorPage acceptedOnly="image/jpeg" seoKey="compress/jpg" />} />
+        <Route path="compress/png" element={<CompressorPage acceptedOnly="image/png" seoKey="compress/png" />} />
+        <Route path="compress/webp" element={<CompressorPage acceptedOnly="image/webp" seoKey="compress/webp" />} />
         <Route path="watermark" element={<WatermarkPage />} />
         <Route path="base64" element={<ImageBase64Page />} />
         <Route path="about" element={<InfoPage kind="about" />} />
@@ -246,8 +281,9 @@ export default function App() {
             </Suspense>
           )}
         />
+        <Route path="*" element={<NotFoundPage />} />
       </Route>
-      <Route path="*" element={<Navigate to={`/${getPreferredLocale()}`} replace />} />
+      <Route path="*" element={<NotFoundPage />} />
     </Routes>
   );
 }

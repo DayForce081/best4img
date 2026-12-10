@@ -278,8 +278,8 @@
           "title": "Lo strato tecnico dietro la pipeline di conversione HEIC.",
           "cards": [
             {
-              "title": "heic2any con Decodifica WebAssembly",
-              "body": "I file HEIC utilizzano il contenitore HEIF di Apple con codifica HEVC (H.265). La libreria heic2any esegue un decoder compilato in WebAssembly interamente nel browser per trasformare quel formato proprietario in dati immagine standard senza bisogno di una chiamata nativa al sistema operativo."
+              "title": "heic-to (libheif) con Decodifica WebAssembly",
+              "body": "I file HEIC utilizzano il contenitore HEIF di Apple con codifica HEVC (H.265). La libreria heic-to (libheif) esegue un decoder compilato in WebAssembly interamente nel browser per trasformare quel formato proprietario in dati immagine standard senza bisogno di una chiamata nativa al sistema operativo."
             },
             {
               "title": "Elaborazione Sequenziale di File Singoli",
@@ -297,7 +297,8 @@
         "orientationHint": "Usa l’orientamento visualizzato della foto.",
         "metadata": "Metadati",
         "metadataRemoved": "Rimossi automaticamente",
-        "metadataHint": "I dati EXIF e GPS non vengono copiati nel JPG."
+        "metadataHint": "I dati EXIF e GPS non vengono copiati nel JPG.",
+        "format": "Output format"
       }
     },
     "compressor": {
@@ -1311,5 +1312,184 @@
     "forward": "Normale",
     "reverse": "Inverso",
     "pingPong": "Avanti e indietro"
+  },
+  "seoPages": {
+    "home": {
+      "title": "BEST4IMG | Strumenti immagine locali gratis",
+      "description": "Comprimi, ridimensiona, ritaglia, converti e modifica immagini e GIF nel browser senza caricarle."
+    },
+    "compress": {
+      "title": "Compressore immagini (JPG, PNG, WebP) | BEST4IMG",
+      "description": "Comprimi JPG, PNG e WebP localmente nel browser con codec WebAssembly."
+    },
+    "compress/svg": {
+      "title": "SVG Compressor & Optimizer | BEST4IMG",
+      "description": "Optimize and minify SVG vector files locally in your browser while preserving crisp visual paths."
+    },
+    "resize": {
+      "title": "Ridimensiona immagini online | BEST4IMG",
+      "description": "Ridimensiona JPG, PNG, WebP e GIF animate nel browser."
+    },
+    "resize/by-percentage": {
+      "title": "Resize Images by Percentage | BEST4IMG",
+      "description": "Scale images proportionally by percentage locally in your browser with instant batch export."
+    },
+    "resize/by-longest-side": {
+      "title": "Resize Images by Longest Side | BEST4IMG",
+      "description": "Fit images to a maximum width or height automatically while preserving aspect ratio."
+    },
+    "resize/gif": {
+      "title": "Resize Animated GIFs | BEST4IMG",
+      "description": "Resize animated GIFs locally in your browser while preserving frame timing and animation."
+    },
+    "crop": {
+      "title": "Ritaglia immagini e proporzioni | BEST4IMG",
+      "description": "Ritaglia foto con dimensioni personalizzate o rapporti social nel browser."
+    },
+    "crop/gif": {
+      "title": "Crop Animated GIFs | BEST4IMG",
+      "description": "Crop animated GIF frames cleanly in your browser without losing animation playback."
+    },
+    "avatar-crop": {
+      "title": "Circular Avatar & Profile Picture Cropper | BEST4IMG",
+      "description": "Create crisp circular or rounded profile pictures for social media and apps locally in your browser."
+    },
+    "id-photo-crop": {
+      "title": "ID & Passport Photo Cropper | BEST4IMG",
+      "description": "Crop and frame portrait photos to common passport, visa, and ID aspect ratios locally on your device."
+    },
+    "rotate": {
+      "title": "Rotate & Flip Images | BEST4IMG",
+      "description": "Rotate images 90/180/270 degrees or flip horizontally and vertically in batch right in your browser."
+    },
+    "convert": {
+      "title": "Convertitore formati (JPG, PNG, WebP) | BEST4IMG",
+      "description": "Converti immagini tra JPG, PNG e WebP localmente nel browser."
+    },
+    "convert/image-to-jpg": {
+      "title": "Convert Images to JPG | BEST4IMG",
+      "description": "Convert PNG, WebP, and other web images to compatible JPG files locally in your browser."
+    },
+    "convert/image-to-png": {
+      "title": "Convert Images to PNG | BEST4IMG",
+      "description": "Convert JPG and WebP images to lossless PNG with transparency support in your browser."
+    },
+    "convert-heic": {
+      "title": "Convertitore HEIC in JPG e PNG | BEST4IMG",
+      "description": "Converti foto HEIC/HEIF di iPhone in JPG o PNG localmente nel browser."
+    },
+    "watermark": {
+      "title": "Add Text or Logo Watermark to Images | BEST4IMG",
+      "description": "Protect photos with custom text or image watermarks, adjustable opacity, and batch export."
+    },
+    "base64": {
+      "title": "Image to Base64 & Base64 to Image | BEST4IMG",
+      "description": "Encode images into Base64 data URIs or decode Base64 strings back into downloadable images locally."
+    },
+    "pixel-art": {
+      "title": "Image to Pixel Art Converter | BEST4IMG",
+      "description": "Turn photos into retro pixel art with customizable color palettes and crisp nearest-neighbor scaling."
+    },
+    "color-palette": {
+      "title": "Image Color Palette Extractor (CSS & Tailwind) | BEST4IMG",
+      "description": "Extract dominant color palettes from any image and export HEX, RGB, CSS variables, or Tailwind config."
+    },
+    "gif-compress": {
+      "title": "GIF Compressor & Optimizer | BEST4IMG",
+      "description": "Reduce animated GIF file sizes locally by tuning colors, frame rate, and dimensions."
+    },
+    "gif-trim": {
+      "title": "GIF Frame Trimmer & Speed Editor | BEST4IMG",
+      "description": "Trim GIF frame ranges, adjust per-frame delay, or reverse and ping-pong animations in your browser."
+    },
+    "images-to-gif": {
+      "title": "Images to Animated GIF Maker | BEST4IMG",
+      "description": "Combine multiple JPG, PNG, or WebP images into a smooth animated GIF with custom frame timing."
+    },
+    "merge-images": {
+      "title": "Merge & Stitch Images Online | BEST4IMG",
+      "description": "Combine multiple images vertically, horizontally, or in grids with custom spacing and backgrounds."
+    },
+    "glitch-image": {
+      "title": "Glitch Image Effect Generator | BEST4IMG",
+      "description": "Apply RGB split, scanline, and VHS-style glitch effects to photos locally in your browser."
+    },
+    "glitch-gif": {
+      "title": "Glitch GIF Animation Generator | BEST4IMG",
+      "description": "Turn any static photo into a looping glitch-effect animated GIF right in your browser."
+    },
+    "about": {
+      "title": "About Us | BEST4IMG",
+      "description": "Learn how BEST4IMG builds fast, private, WebAssembly-powered image tools that run locally in your browser."
+    },
+    "terms": {
+      "title": "Terms of Service | BEST4IMG",
+      "description": "Read the Terms of Service for using BEST4IMG local browser-based image utilities."
+    },
+    "privacy": {
+      "title": "Privacy Policy | BEST4IMG",
+      "description": "Understand BEST4IMG local-first image processing, browser storage, and Google AdSense cookie disclosures."
+    },
+    "contact": {
+      "title": "Contact Us | BEST4IMG",
+      "description": "Contact BEST4IMG for technical support, feature suggestions, privacy questions, or partnership inquiries."
+    },
+    "guides": {
+      "title": "Guide di ottimizzazione immagini | BEST4IMG",
+      "description": "Tutorial pratici su compressione, formati, HEIC e performance web."
+    },
+    "convert/image-to-webp": {
+      "title": "Convert Images to WebP | BEST4IMG",
+      "description": "Convert JPG and PNG images to modern WebP format locally in your browser with batch ZIP download."
+    },
+    "convert/webp-to-jpg": {
+      "title": "Convert WebP to JPG | BEST4IMG",
+      "description": "Convert WebP images to widely compatible JPG files locally in your browser. No uploads."
+    },
+    "convert/png-to-jpg": {
+      "title": "Convert PNG to JPG | BEST4IMG",
+      "description": "Convert PNG images to JPG locally in your browser. Transparent areas become white."
+    },
+    "convert/jpg-to-png": {
+      "title": "Convert JPG to PNG | BEST4IMG",
+      "description": "Convert JPG photos to lossless PNG locally in your browser with batch download."
+    },
+    "convert/jpg-to-webp": {
+      "title": "Convert JPG to WebP | BEST4IMG",
+      "description": "Convert JPG images to smaller WebP files locally in your browser for faster websites."
+    },
+    "convert/png-to-webp": {
+      "title": "Convert PNG to WebP | BEST4IMG",
+      "description": "Convert PNG images to WebP locally in your browser while keeping visual quality high."
+    },
+    "convert/webp-to-png": {
+      "title": "Convert WebP to PNG | BEST4IMG",
+      "description": "Convert WebP images to PNG locally in your browser for tools that need PNG."
+    },
+    "convert/heic-to-jpg": {
+      "title": "HEIC to JPG Converter | BEST4IMG",
+      "description": "Convert iPhone HEIC/HEIF photos to JPG locally in your browser. Private, no uploads."
+    },
+    "convert/heic-to-png": {
+      "title": "HEIC to PNG Converter | BEST4IMG",
+      "description": "Convert Apple HEIC photos to PNG locally in your browser with no server uploads."
+    },
+    "compress/jpg": {
+      "title": "Compress JPG Images Online | BEST4IMG",
+      "description": "Compress JPG/JPEG photos locally in your browser with WebAssembly codecs. No uploads."
+    },
+    "compress/png": {
+      "title": "Compress PNG Images Online | BEST4IMG",
+      "description": "Shrink PNG file size locally in your browser with palette quantization and oxipng."
+    },
+    "compress/webp": {
+      "title": "Compress WebP Images Online | BEST4IMG",
+      "description": "Optimize WebP images locally in your browser for smaller files and faster pages."
+    }
+  },
+  "notFound": {
+    "title": "Page not found",
+    "body": "This page does not exist. Head back to the homepage to find the image tool you need.",
+    "home": "Back to homepage"
   }
 }

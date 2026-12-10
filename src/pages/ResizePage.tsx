@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import ToolSeoSection from '../components/ToolSeoSection';
 import { useOutletContext } from 'react-router-dom';
 import JSZip from 'jszip';
 import DropZone from '../components/ui/DropZone';
@@ -326,6 +327,7 @@ export default function ResizePage({ fixedMode, gifOnly = false }: { fixedMode?:
   const pageSubtitle = gifOnly ? ui.gifSubtitle : fixedMode === 'percent' ? ui.percentSubtitle : fixedMode === 'longest' ? ui.longestSubtitle : copy.subtitle;
 
   return (
+    <>
     <main className="bg-[#f9fafc]">
       <section className="relative min-h-[500px] pt-7 pb-14">
         <div className="relative mx-auto flex max-w-[82rem] flex-col px-6">
@@ -521,5 +523,7 @@ export default function ResizePage({ fixedMode, gifOnly = false }: { fixedMode?:
         </div>
       </section>
     </main>
+    <ToolSeoSection sectionKey="resize" />
+    </>
   );
 }

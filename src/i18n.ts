@@ -176,7 +176,7 @@ export function getPreferredLocale(): SupportedLocale {
 }
 
 export function getLocalePath(locale: SupportedLocale): string {
-  return `/${locale}/`;
+  return `/${locale}`;
 }
 
 export function getLocaleFromPath(pathname: string): SupportedLocale | null {

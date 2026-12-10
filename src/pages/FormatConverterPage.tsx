@@ -5,10 +5,12 @@ import DropZone from '../components/ui/DropZone';
 import BaseFileRow from '../components/ui/BaseFileRow';
 import type { Locale, PageCopy, SupportedLocale } from '../i18n';
 import { formatLocale, useLocaleSection } from '../localization';
+import ToolSeoSection from '../components/ToolSeoSection';
 
 const MAX_FILES = 50;
 const MAX_FILE_SIZE = 10 * 1024 * 1024;
-const ACCEPTED_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
+const ALL_ACCEPTED_TYPES = ['image/jpeg', 'image/png', 'image/webp'] as const;
+type SourceFormat = (typeof ALL_ACCEPTED_TYPES)[number];
 
 type OutputFormat = 'image/jpeg' | 'image/png' | 'image/webp';
 type Status = 'waiting' | 'processing' | 'completed' | 'error';
@@ -108,10 +110,23 @@ async function convertImage(entry: ConvertEntry, format: OutputFormat) {
   };
 }
 
-export default function FormatConverterPage({ fixedFormat }: { fixedFormat?: 'image/jpeg' | 'image/png' }) {
+function mimeLabel(mime: OutputFormat | SourceFormat) {
+  return mime === 'image/png' ? 'PNG' : mime === 'image/webp' ? 'WebP' : 'JPG';
+}
+
+export default function FormatConverterPage({
+  fixedFormat,
+  fixedSource,
+  seoKey,
+}: {
+  fixedFormat?: OutputFormat;
+  fixedSource?: SourceFormat;
+  seoKey?: string;
+}) {
   const { locale, routeLocale } = useOutletContext<{ copy: PageCopy; locale: Locale; routeLocale: SupportedLocale }>();
   const copy = useLocaleSection<PageLocaleCopy>('format-converter');
-  const ui = useLocaleSection<{ summary: string; fixedTitle: string; fixedSubtitle: string }>('format-converter.ui');
+  const ui = useLocaleSection<{ summary: string; fixedTitle: string; fixedSubtitle: string; pairTitle?: string; pairSubtitle?: string; pairDropHint?: string }>('format-converter.ui');
+  const acceptedTypes: readonly string[] = fixedSource ? [fixedSource] : ALL_ACCEPTED_TYPES;
   const [format, setFormat] = useState<OutputFormat>(fixedFormat ?? 'image/jpeg');
   const [files, setFiles] = useState<ConvertEntry[]>([]);
   const urlsRef = useRef<Set<string>>(new Set());
@@ -127,7 +142,7 @@ export default function FormatConverterPage({ fixedFormat }: { fixedFormat?: 'im
   const addFiles = useCallback((incoming: File[]) => {
     setFiles((prev) => {
       const next = incoming.slice(0, Math.max(0, MAX_FILES - prev.length)).map((file): ConvertEntry => {
-        const hasError = file.size > MAX_FILE_SIZE || !ACCEPTED_TYPES.includes(file.type);
+        const hasError = file.size > MAX_FILE_SIZE || !acceptedTypes.includes(file.type);
         const url = URL.createObjectURL(file);
         urlsRef.current.add(url);
 
@@ -139,7 +154,7 @@ export default function FormatConverterPage({ fixedFormat }: { fixedFormat?: 'im
           status: hasError ? 'error' : 'waiting',
           error: file.size > MAX_FILE_SIZE
             ? copy.errors.oversize
-            : !ACCEPTED_TYPES.includes(file.type)
+            : !acceptedTypes.includes(file.type)
               ? copy.errors.unsupported
               : undefined,
         };
@@ -158,7 +173,7 @@ export default function FormatConverterPage({ fixedFormat }: { fixedFormat?: 'im
 
       return [...prev, ...next];
     });
-  }, [copy.errors.oversize, copy.errors.read, copy.errors.unsupported]);
+  }, [acceptedTypes, copy.errors.oversize, copy.errors.read, copy.errors.unsupported]);
 
   const handleStart = useCallback(async () => {
     for (const entry of files) {
@@ -240,11 +255,36 @@ export default function FormatConverterPage({ fixedFormat }: { fixedFormat?: 'im
     const label = format === 'image/png' ? 'PNG' : format === 'image/webp' ? 'WebP' : 'JPG';
     return formatLocale(ui.summary, { count: ready, format: label });
   }, [copy.empty, files, format, ui.summary]);
-  const fixedLabel = fixedFormat === 'image/png' ? 'PNG' : 'JPG';
-  const pageTitle = fixedFormat ? formatLocale(ui.fixedTitle, { format: fixedLabel }) : copy.title;
-  const pageSubtitle = fixedFormat ? formatLocale(ui.fixedSubtitle, { format: fixedLabel }) : copy.subtitle;
+  const fixedLabel = fixedFormat ? mimeLabel(fixedFormat) : '';
+  const sourceLabel = fixedSource ? mimeLabel(fixedSource) : '';
+  const pageTitle = fixedFormat && fixedSource
+    ? formatLocale(ui.pairTitle ?? '{{from}} to {{to}}', { from: sourceLabel, to: fixedLabel })
+    : fixedFormat
+      ? formatLocale(ui.fixedTitle, { format: fixedLabel })
+      : copy.title;
+  const pageSubtitle = fixedFormat && fixedSource
+    ? formatLocale(ui.pairSubtitle ?? 'Upload {{from}} images and convert them to {{to}} locally in your browser.', { from: sourceLabel, to: fixedLabel })
+    : fixedFormat
+      ? formatLocale(ui.fixedSubtitle, { format: fixedLabel })
+      : copy.subtitle;
+
+  const dropHintResolved = fixedSource
+    ? formatLocale(ui.pairDropHint ?? '{{format}} only, up to 50 files, max 10MB each', { format: mimeLabel(fixedSource) })
+    : copy.dropHint;
+
+  const resolvedSeoKey = seoKey
+    ?? (fixedSource && fixedFormat
+      ? `convert/${mimeLabel(fixedSource).toLowerCase()}-to-${mimeLabel(fixedFormat).toLowerCase()}`
+      : fixedFormat === 'image/jpeg'
+        ? 'convert/image-to-jpg'
+        : fixedFormat === 'image/png'
+          ? 'convert/image-to-png'
+          : fixedFormat === 'image/webp'
+            ? 'convert/image-to-webp'
+            : 'convert');
 
   return (
+    <>
     <main className="bg-[#f9fafc]">
       <section className="relative min-h-[500px] pt-7 pb-14">
         <div className="relative mx-auto flex max-w-[82rem] flex-col px-6">
@@ -261,11 +301,11 @@ export default function FormatConverterPage({ fixedFormat }: { fixedFormat?: 'im
             <div className="flex flex-col gap-5">
               <DropZone
                 onFilesSelect={addFiles}
-                accept="image/jpeg,image/png,image/webp"
+                accept={acceptedTypes.join(',')}
                 maxFiles={MAX_FILES}
                 maxFileSize={MAX_FILE_SIZE}
                 isEasy={true}
-                copy={{ dropTitle: copy.dropTitle, dropHint: copy.dropHint }}
+                copy={{ dropTitle: copy.dropTitle, dropHint: dropHintResolved }}
               />
 
               {files.length > 0 && (
@@ -399,5 +439,7 @@ export default function FormatConverterPage({ fixedFormat }: { fixedFormat?: 'im
         </div>
       </section>
     </main>
+    <ToolSeoSection sectionKey={resolvedSeoKey} />
+    </>
   );
 }
