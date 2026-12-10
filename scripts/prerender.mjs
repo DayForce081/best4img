@@ -101,10 +101,6 @@ function toolSeoHtml(data, route, locale = 'en') {
     const desc = seoFor(data, route).description;
     return `<main><h1>${escapeHtml(title.replace(/ \| BEST4IMG$/, ''))}</h1><p>${escapeHtml(desc)}</p></main>`;
   }
-  const steps = (block.howToSteps || []).map((s) => `<li>${escapeHtml(s)}</li>`).join('');
-  const faqs = (block.faqs || [])
-    .map((f) => `<div><h3>${escapeHtml(f.q)}</h3><p>${escapeHtml(f.a)}</p></div>`)
-    .join('');
   const related = (block.related || [])
     .map((r) => `<li><a href="${escapeHtml(absHref(r.href, locale))}">${escapeHtml(r.label)}</a></li>`)
     .join('');
@@ -112,10 +108,6 @@ function toolSeoHtml(data, route, locale = 'en') {
 <main>
   <h1>${escapeHtml(seoFor(data, route).title.replace(/ \| BEST4IMG$/, ''))}</h1>
   <p>${escapeHtml(seoFor(data, route).description)}</p>
-  <h2>${escapeHtml(block.howToTitle)}</h2>
-  <ol>${steps}</ol>
-  <h2>${escapeHtml(block.faqTitle)}</h2>
-  ${faqs}
   ${related ? `<h2>${escapeHtml(block.relatedTitle)}</h2><ul>${related}</ul>` : ''}
 </main>`;
 }
@@ -133,16 +125,6 @@ function jsonLd(data, locale, route, canonical, title, description) {
     },
   ];
   const block = data.toolSeo?.[route];
-  if (block?.faqs?.length) {
-    graphs.push({
-      '@type': 'FAQPage',
-      mainEntity: block.faqs.map((f) => ({
-        '@type': 'Question',
-        name: f.q,
-        acceptedAnswer: { '@type': 'Answer', text: f.a },
-      })),
-    });
-  }
   return {
     '@context': 'https://schema.org',
     '@graph': graphs,
