@@ -61,7 +61,12 @@ function seoFor(data, route) {
   };
 }
 
-function toolSeoHtml(data, route) {
+function absHref(href, locale) {
+  if (/^(https?:)?\/\//.test(href) || href.startsWith('/')) return href;
+  return `/${locale}/${href}`;
+}
+
+function toolSeoHtml(data, route, locale = 'en') {
   const block = data.toolSeo?.[route] || data.toolSeo?.[route.replace(/^convert\/heic-to-(jpg|png)$/, 'convert-heic')];
   if (!block) {
     const title = seoFor(data, route).title;
@@ -73,7 +78,7 @@ function toolSeoHtml(data, route) {
     .map((f) => `<div><h3>${escapeHtml(f.q)}</h3><p>${escapeHtml(f.a)}</p></div>`)
     .join('');
   const related = (block.related || [])
-    .map((r) => `<li><a href="${escapeHtml(r.href)}">${escapeHtml(r.label)}</a></li>`)
+    .map((r) => `<li><a href="${escapeHtml(absHref(r.href, locale))}">${escapeHtml(r.label)}</a></li>`)
     .join('');
   return `
 <main>
@@ -188,6 +193,7 @@ function main() {
         // Prefer localized toolSeo; fall back to English for locales without it
         data.toolSeo ? data : localeData.en,
         route,
+        locale,
       );
       // If current locale lacks toolSeo, merge English toolSeo for body/JSON-LD
       const dataForLd = data.toolSeo ? data : { ...data, toolSeo: localeData.en.toolSeo };

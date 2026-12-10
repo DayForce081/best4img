@@ -1,5 +1,12 @@
 import { Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { useLocaleSection } from '../localization';
+import { getLocalePath, normalizeLocale, DEFAULT_LOCALE } from '../i18n';
+
+export function localizedHref(href: string, locale: string): string {
+  if (/^(https?:)?\/\//.test(href) || href.startsWith('/')) return href;
+  return `${getLocalePath(normalizeLocale(locale) ?? DEFAULT_LOCALE)}/${href}`;
+}
 
 export type ToolSeoCopy = {
   howToTitle: string;
@@ -11,6 +18,7 @@ export type ToolSeoCopy = {
 };
 
 export default function ToolSeoSection({ sectionKey }: { sectionKey: string }) {
+  const { i18n } = useTranslation();
   const all = useLocaleSection<Record<string, ToolSeoCopy> | string>('toolSeo');
   const copy = typeof all === 'object' && all !== null ? all[sectionKey] : undefined;
   if (!copy || !copy.howToTitle) return null;
@@ -60,7 +68,7 @@ export default function ToolSeoSection({ sectionKey }: { sectionKey: string }) {
               {copy.related.map((item) => (
                 <Link
                   key={item.href}
-                  to={item.href}
+                  to={localizedHref(item.href, i18n.language)}
                   className="rounded-lg border border-slate-200 bg-[#f9fafc] px-4 py-2 text-sm font-semibold text-slate-700 transition-colors hover:border-indigo-300 hover:text-indigo-700"
                 >
                   {item.label}
