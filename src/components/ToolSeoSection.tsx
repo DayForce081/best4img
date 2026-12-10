@@ -5,7 +5,7 @@ import { getLocalePath, normalizeLocale, DEFAULT_LOCALE } from '../i18n';
 
 export function localizedHref(href: string, locale: string): string {
   if (/^(https?:)?\/\//.test(href) || href.startsWith('/')) return href;
-  return `${getLocalePath(normalizeLocale(locale) ?? DEFAULT_LOCALE)}/${href}`;
+  return `${getLocalePath(normalizeLocale(locale) ?? DEFAULT_LOCALE)}/${href}/`;
 }
 
 export type ToolSeoCopy = {

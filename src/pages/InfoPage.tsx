@@ -42,7 +42,7 @@ export default function InfoPage({ kind }: { kind: PageKind }) {
       <div className="mx-auto max-w-4xl px-6 py-10 lg:py-14">
         <article className="min-w-0">
           {copy.sections.map((section, index) => <section id={`${kind}-${index}`} key={section.title} className="scroll-mt-8 border-b border-slate-200 pb-8 mb-8 last:mb-0"><div className="flex items-baseline gap-3"><span className="text-sm font-semibold text-[#3525cd]">{String(index + 1).padStart(2, '0')}</span><h2 className="text-xl font-bold text-slate-900">{section.title}</h2></div>{section.paragraphs.map((paragraph) => <p key={paragraph} className="mt-4 text-base leading-8 text-slate-600">{paragraph}</p>)}</section>)}
-          <div className="flex flex-wrap items-center justify-between gap-4 pt-8"><p className="text-sm text-slate-500">{ui.tagline}</p><Link to={`/${routeLocale}`} className="inline-flex items-center gap-2 text-sm font-semibold text-[#3525cd]">{ui.explore}<span className="material-symbols-outlined" aria-hidden="true">arrow_forward</span></Link></div>
+          <div className="flex flex-wrap items-center justify-between gap-4 pt-8"><p className="text-sm text-slate-500">{ui.tagline}</p><Link to={`/${routeLocale}/`} className="inline-flex items-center gap-2 text-sm font-semibold text-[#3525cd]">{ui.explore}<span className="material-symbols-outlined" aria-hidden="true">arrow_forward</span></Link></div>
         </article>
       </div>
     </main>

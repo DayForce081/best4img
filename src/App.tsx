@@ -116,7 +116,7 @@ export default function App() {
 
   useEffect(() => {
     if (!locale) {
-      navigate(`/${getPreferredLocale()}`, { replace: true });
+      navigate(`/${getPreferredLocale()}/`, { replace: true });
       return;
     }
 
@@ -139,7 +139,7 @@ export default function App() {
 
     const origin = window.location.origin;
     const suffix = subPath ? `/${subPath}` : '';
-    const canonical = `${origin}${getLocalePath(locale)}${suffix}`;
+    const canonical = `${origin}${getLocalePath(locale)}${suffix}/`;
     upsertLink('link[rel="canonical"]', {
       rel: 'canonical',
       href: canonical,
@@ -159,14 +159,14 @@ export default function App() {
       upsertLink(`link[rel="alternate"][hreflang="${hrefLang}"]`, {
         rel: 'alternate',
         hreflang: hrefLang,
-        href: `${origin}${getLocalePath(supportedLocale)}${suffix}`,
+        href: `${origin}${getLocalePath(supportedLocale)}${suffix}/`,
       });
     });
 
     upsertLink('link[rel="alternate"][hreflang="x-default"]', {
       rel: 'alternate',
       hreflang: 'x-default',
-      href: `${origin}${getLocalePath(DEFAULT_LOCALE)}${suffix}`,
+      href: `${origin}${getLocalePath(DEFAULT_LOCALE)}${suffix}/`,
     });
   }, [locale, pathname, pageCopy, seoPages, guidesList, navigate]);
 
@@ -175,7 +175,7 @@ export default function App() {
     
     const segments = pathname.split('/').filter(Boolean);
     const rest = segments.slice(1).join('/');
-    navigate(`/${nextLocale}${rest ? `/${rest}` : ''}`);
+    navigate(`/${nextLocale}/${rest ? `${rest}/` : ''}`);
   };
 
   if (!locale) {

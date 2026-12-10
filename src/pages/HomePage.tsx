@@ -91,7 +91,7 @@ export default function HomePage() {
             );
 
             return (
-              <Link key={tool.title} to={tool.href} className="block">
+              <Link key={tool.title} to={`${tool.href}/`} className="block">
                 {card}
               </Link>
             );
@@ -113,7 +113,7 @@ export default function HomePage() {
         <div className="mx-auto max-w-[82rem] px-6 pb-16 pt-4 md:pb-20 md:pt-8">
           <div className="mx-auto max-w-3xl text-center"><h2 className="text-3xl font-semibold text-slate-950">{ui.content.taskTitle}</h2><p className="mt-4 leading-8 text-slate-600">{ui.content.taskBody}</p></div>
           <div className="mt-9 grid gap-4 md:grid-cols-2">
-            {ui.commonTasks.map(([title, body, href]) => <Link key={title} to={href} className="group flex min-h-32 flex-col items-center rounded-lg border border-slate-200 bg-[#f9fafc] p-5 text-center transition-colors hover:border-slate-300 hover:bg-white"><span className="material-symbols-outlined text-2xl text-slate-400 group-hover:text-slate-600">arrow_outward</span><h3 className="mt-2 font-semibold text-slate-950">{title}</h3><p className="mt-2 text-sm leading-6 text-slate-600">{body}</p></Link>)}
+            {ui.commonTasks.map(([title, body, href]) => <Link key={title} to={`${href}/`} className="group flex min-h-32 flex-col items-center rounded-lg border border-slate-200 bg-[#f9fafc] p-5 text-center transition-colors hover:border-slate-300 hover:bg-white"><span className="material-symbols-outlined text-2xl text-slate-400 group-hover:text-slate-600">arrow_outward</span><h3 className="mt-2 font-semibold text-slate-950">{title}</h3><p className="mt-2 text-sm leading-6 text-slate-600">{body}</p></Link>)}
           </div>
         </div>
       </section>
@@ -122,7 +122,7 @@ export default function HomePage() {
         <div className="mx-auto max-w-[82rem] px-6 py-14">
           <div className="mx-auto mb-10 max-w-2xl text-center"><h2 className="text-2xl font-semibold">{ui.content.directoryTitle}</h2><p className="mt-3 text-sm leading-7 text-slate-400">{ui.content.directoryBody}</p></div>
           <div className="grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
-            {ui.directory.map((group) => <div key={group.title}><h3 className="mb-4 text-sm font-semibold text-white">{group.title}</h3><ul className="space-y-3">{group.links.map(([label, href]) => <li key={href}><Link to={href} className="text-sm leading-6 text-slate-400 transition-colors hover:text-white">{toolTitle(label, href)}</Link></li>)}</ul></div>)}
+            {ui.directory.map((group) => <div key={group.title}><h3 className="mb-4 text-sm font-semibold text-white">{group.title}</h3><ul className="space-y-3">{group.links.map(([label, href]) => <li key={href}><Link to={`${href}/`} className="text-sm leading-6 text-slate-400 transition-colors hover:text-white">{toolTitle(label, href)}</Link></li>)}</ul></div>)}
           </div>
         </div>
       </section>

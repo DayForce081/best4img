@@ -84,7 +84,9 @@ function priorityFor(route) {
 }
 
 export function locFor(locale, route) {
-  return route ? `${ORIGIN}/${locale}/${route}` : `${ORIGIN}/${locale}`;
+  // Cloudflare Pages serves directory URLs with a trailing slash (no-slash URLs 308 to it),
+  // so canonical, hreflang and sitemap all use the trailing-slash form.
+  return route ? `${ORIGIN}/${locale}/${route}/` : `${ORIGIN}/${locale}/`;
 }
 
 function build() {

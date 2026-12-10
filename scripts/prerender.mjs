@@ -63,7 +63,7 @@ function seoFor(data, route) {
 
 function absHref(href, locale) {
   if (/^(https?:)?\/\//.test(href) || href.startsWith('/')) return href;
-  return `/${locale}/${href}`;
+  return `/${locale}/${href}/`;
 }
 
 function homeLinksHtml(data, locale) {
@@ -230,11 +230,11 @@ function main() {
     lang: 'en',
     title: enHome.title,
     description: enHome.description,
-    canonical: `${ORIGIN}/en`,
+    canonical: `${ORIGIN}/en/`,
     locale: 'en',
     route: '',
     bodyHtml: toolSeoHtml(localeData.en, ''),
-    jsonLdObj: jsonLd(localeData.en, 'en', '', `${ORIGIN}/en`, enHome.title, enHome.description),
+    jsonLdObj: jsonLd(localeData.en, 'en', '', `${ORIGIN}/en/`, enHome.title, enHome.description),
   });
   fs.writeFileSync(path.join(dist, 'index.html'), rootHtml);
 
@@ -246,7 +246,7 @@ function main() {
   };
   const nfTitle = `${notFound.title} | BEST4IMG`;
   const nfDesc = notFound.body;
-  const nfBody = `<main><h1>${escapeHtml(notFound.title)}</h1><p>${escapeHtml(notFound.body)}</p><p><a href="/en">${escapeHtml(notFound.home)}</a></p></main>`;
+  const nfBody = `<main><h1>${escapeHtml(notFound.title)}</h1><p>${escapeHtml(notFound.body)}</p><p><a href="/en/">${escapeHtml(notFound.home)}</a></p></main>`;
   const nfHtml = inject(template, {
     lang: 'en',
     title: nfTitle,

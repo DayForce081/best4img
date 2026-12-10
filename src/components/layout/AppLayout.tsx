@@ -23,7 +23,7 @@ export default function AppLayout({
       <div className="relative flex flex-1 flex-col overflow-hidden">
         <header className="relative z-30 border-b border-slate-200 bg-white">
           <div className="relative mx-auto flex max-w-[82rem] items-center justify-between px-6 py-4">
-            <Link to={`/${locale}`} aria-label={copy.siteName} className="shrink-0">
+            <Link to={`/${locale}/`} aria-label={copy.siteName} className="shrink-0">
               <img
                 src="/Bestforimg.png"
                 alt={copy.siteName}
@@ -32,7 +32,7 @@ export default function AppLayout({
             </Link>
             <nav className="ml-auto hidden items-center justify-end gap-6 md:flex">
                 <NavLink
-                  to={`/${locale}/compress`}
+                  to={`/${locale}/compress/`}
                   className={({ isActive }) =>
                     `text-sm font-semibold transition-colors ${
                       isActive ? 'text-indigo-600' : 'text-slate-500 hover:text-slate-900'
@@ -42,7 +42,7 @@ export default function AppLayout({
                   {navText.compress}
                 </NavLink>
                 <NavLink
-                  to={`/${locale}/resize`}
+                  to={`/${locale}/resize/`}
                   className={({ isActive }) =>
                     `text-sm font-semibold transition-colors ${
                       isActive ? 'text-indigo-600' : 'text-slate-500 hover:text-slate-900'
@@ -52,7 +52,7 @@ export default function AppLayout({
                   {navText.resize}
                 </NavLink>
                 <NavLink
-                  to={`/${locale}/crop`}
+                  to={`/${locale}/crop/`}
                   className={({ isActive }) =>
                     `text-sm font-semibold transition-colors ${
                       isActive ? 'text-indigo-600' : 'text-slate-500 hover:text-slate-900'
@@ -62,7 +62,7 @@ export default function AppLayout({
                   {navText.crop}
                 </NavLink>
                 <NavLink
-                  to={`/${locale}/convert`}
+                  to={`/${locale}/convert/`}
                   className={({ isActive }) =>
                     `text-sm font-semibold transition-colors ${
                       isActive ? 'text-indigo-600' : 'text-slate-500 hover:text-slate-900'
@@ -72,7 +72,7 @@ export default function AppLayout({
                   {navText.convert}
                 </NavLink>
                 <NavLink
-                  to={`/${locale}/images-to-gif`}
+                  to={`/${locale}/images-to-gif/`}
                   className={({ isActive }) =>
                     `text-sm font-semibold transition-colors ${
                       isActive ? 'text-indigo-600' : 'text-slate-500 hover:text-slate-900'
@@ -82,7 +82,7 @@ export default function AppLayout({
                   {navText.gif}
                 </NavLink>
                 <NavLink
-                  to={`/${locale}/guides`}
+                  to={`/${locale}/guides/`}
                   className={({ isActive }) =>
                     `text-sm font-semibold transition-colors ${
                       isActive ? 'text-indigo-600' : 'text-slate-500 hover:text-slate-900'
@@ -103,7 +103,7 @@ export default function AppLayout({
                       ['base64', 'code_blocks'], ['pixel-art', 'grid_on'], ['color-palette', 'palette'], ['glitch-image', 'blur_on'],
                       ['glitch-gif', 'movie_filter'], ['compress/svg', 'data_object'],
                     ].map(([path, icon], index) => (
-                      <Link key={path} to={`/${locale}/${path}`} className="flex min-h-12 items-center gap-3 rounded-md px-3 py-2.5 text-sm font-medium text-slate-500 transition-colors hover:bg-slate-50 hover:text-slate-800">
+                      <Link key={path} to={`/${locale}/${path}/`} className="flex min-h-12 items-center gap-3 rounded-md px-3 py-2.5 text-sm font-medium text-slate-500 transition-colors hover:bg-slate-50 hover:text-slate-800">
                         <span className="material-symbols-outlined shrink-0 text-[21px] text-current">{icon}</span>
                         {layout.tools[index]}
                       </Link>
@@ -163,15 +163,15 @@ export default function AppLayout({
             </a>
           </div>
           <div className="flex flex-wrap justify-center gap-6 text-xs text-slate-400 md:justify-end">
-            <Link to={`/${locale}/guides`} className="transition-colors hover:text-slate-700">
+            <Link to={`/${locale}/guides/`} className="transition-colors hover:text-slate-700">
               {navText.guides ?? 'Guides'}
             </Link>
             {footerLinks.map((label, index) => (
-              <Link key={label} to={`/${locale}/${['about', 'terms', 'privacy'][index]}`} className="transition-colors hover:text-slate-700">
+              <Link key={label} to={`/${locale}/${['about', 'terms', 'privacy'][index]}/`} className="transition-colors hover:text-slate-700">
                 {label}
               </Link>
             ))}
-            <Link to={`/${locale}/contact`} className="transition-colors hover:text-slate-700">
+            <Link to={`/${locale}/contact/`} className="transition-colors hover:text-slate-700">
               {navText.contact ?? 'Contact'}
             </Link>
           </div>

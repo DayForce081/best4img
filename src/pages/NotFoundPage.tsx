@@ -18,7 +18,7 @@ export default function NotFoundPage() {
       <h1 className="mt-4 text-3xl font-semibold tracking-tight text-slate-950 md:text-4xl">{title}</h1>
       <p className="mt-4 max-w-lg text-base leading-7 text-slate-600">{body}</p>
       <Link
-        to={`/${locale}`}
+        to={`/${locale}/`}
         className="mt-8 inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-5 py-3 text-sm font-semibold text-white hover:bg-indigo-700"
       >
         <span className="material-symbols-outlined text-[18px]">home</span>
