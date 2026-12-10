@@ -66,7 +66,35 @@ function absHref(href, locale) {
   return `/${locale}/${href}`;
 }
 
+function homeLinksHtml(data, locale) {
+  const pages = data.seoPages || {};
+  const label = (route) => {
+    const t = pages[route]?.title || route;
+    return t.replace(/ \| BEST4IMG$/, '');
+  };
+  const homeTools = (data.home?.tools || []).map((t) => ({ href: t.href, label: t.title }));
+  const seen = new Set(homeTools.map((t) => t.href));
+  const extra = [
+    'convert/webp-to-jpg', 'convert/png-to-jpg', 'convert/jpg-to-png', 'convert/jpg-to-webp',
+    'convert/png-to-webp', 'convert/webp-to-png', 'convert/image-to-webp',
+    'convert/heic-to-jpg', 'convert/heic-to-png', 'compress/jpg', 'compress/png', 'compress/webp',
+    'gif-trim', 'guides',
+  ].filter((r) => !seen.has(r)).map((r) => ({ href: r, label: label(r) }));
+  const guides = (data.guides?.articles || []).map((a) => ({ href: `guides/${a.slug}`, label: a.title }));
+  const li = (items) => items.map((r) => `<li><a href="${escapeHtml(absHref(r.href, locale))}">${escapeHtml(r.label)}</a></li>`).join('');
+  const isZh = locale.startsWith('zh');
+  const toolsTitle = isZh ? '全部工具' : 'All tools';
+  const guidesTitle = isZh ? '教程' : 'Guides';
+  return `<h2>${toolsTitle}</h2><ul>${li([...homeTools, ...extra])}</ul>` + (guides.length ? `<h2>${guidesTitle}</h2><ul>${li(guides)}</ul>` : '');
+}
+
 function toolSeoHtml(data, route, locale = 'en') {
+  if (route === '') {
+    const home = data.home || {};
+    const title = home.title || seoFor(data, route).title;
+    const sub = home.subtitle || seoFor(data, route).description;
+    return `<main><h1>${escapeHtml(title)}</h1><p>${escapeHtml(sub)}</p>${homeLinksHtml(data, locale)}</main>`;
+  }
   const block = data.toolSeo?.[route] || data.toolSeo?.[route.replace(/^convert\/heic-to-(jpg|png)$/, 'convert-heic')];
   if (!block) {
     const title = seoFor(data, route).title;
