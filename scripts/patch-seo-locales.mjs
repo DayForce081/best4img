@@ -291,7 +291,7 @@ function toolSeoEn() {
       ],
       relatedTitle: 'Related tools',
       related: [
-        { label: 'HEIC to JPG', href: 'convert/heic-to-jpg' },
+        { label: 'HEIC to JPG', href: 'convert-heic' },
         { label: 'Compress PNG', href: 'compress/png' },
         { label: 'HEIC guide', href: 'guides/understanding-heic-and-converting-iphone-photos' },
       ],
@@ -458,7 +458,7 @@ function toolSeoZh() {
       ],
       relatedTitle: '相关工具',
       related: [
-        { label: 'HEIC 转 JPG', href: 'convert/heic-to-jpg' },
+        { label: 'HEIC 转 JPG', href: 'convert-heic' },
         { label: '压缩 PNG', href: 'compress/png' },
         { label: 'HEIC 指南', href: 'guides/understanding-heic-and-converting-iphone-photos' },
       ],

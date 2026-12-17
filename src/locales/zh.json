@@ -2289,7 +2289,7 @@
       "related": [
         {
           "label": "HEIC 转 JPG",
-          "href": "convert/heic-to-jpg"
+          "href": "convert-heic"
         },
         {
           "label": "压缩 PNG",

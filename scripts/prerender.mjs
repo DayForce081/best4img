@@ -77,7 +77,7 @@ function homeLinksHtml(data, locale) {
   const extra = [
     'convert/webp-to-jpg', 'convert/png-to-jpg', 'convert/jpg-to-png', 'convert/jpg-to-webp',
     'convert/png-to-webp', 'convert/webp-to-png', 'convert/image-to-webp',
-    'convert/heic-to-jpg', 'convert/heic-to-png', 'compress/jpg', 'compress/png', 'compress/webp',
+    'convert-heic', 'convert/heic-to-png', 'compress/jpg', 'compress/png', 'compress/webp',
     'gif-trim', 'guides',
   ].filter((r) => !seen.has(r)).map((r) => ({ href: r, label: label(r) }));
   const guides = (data.guides?.articles || []).map((a) => ({ href: `guides/${a.slug}`, label: a.title }));
@@ -223,6 +223,12 @@ function main() {
       count += 1;
     }
   }
+
+  // The former fixed-JPG page duplicates the established converter (which defaults to JPG).
+  // Keep existing bookmarks working and point crawlers at the same URL as our internal links.
+  const heicRedirects = LOCALES.flatMap((locale) => ['', '/'].map((suffix) =>
+    `/${locale}/convert/heic-to-jpg${suffix} /${locale}/convert-heic/ 301`));
+  fs.writeFileSync(path.join(dist, '_redirects'), heicRedirects.join('\n') + '\n');
 
   // Root index: keep SPA shell but point crawlers at English home meta
   const enHome = seoFor(localeData.en, '');

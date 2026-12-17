@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useMemo } from 'react';
-import { Routes, Route, useLocation, useNavigate } from 'react-router-dom';
+import { Navigate, Routes, Route, useLocation, useNavigate } from 'react-router-dom';
 import { setTranslationLocale, useLocaleSection } from './localization';
 import AppLayout from './components/layout/AppLayout';
 import CompressorPage from './pages/Compressor/CompressorPage';
@@ -103,7 +103,7 @@ function upsertLink(
 }
 
 export default function App() {
-  const { pathname } = useLocation();
+  const { pathname, search, hash } = useLocation();
   const navigate = useNavigate();
 
   const locale = useMemo(() => getLocaleFromPath(pathname), [pathname]);
@@ -123,7 +123,7 @@ export default function App() {
     setTranslationLocale(locale);
 
     const segments = pathname.split('/').filter(Boolean);
-    const subPath = segments.slice(1).join('/');
+    const subPath = segments.slice(1).join('/').replace(/^convert\/heic-to-jpg$/, 'convert-heic');
     const guideSlug = subPath.startsWith('guides/') ? subPath.slice('guides/'.length) : '';
     const matchedGuide = guideSlug ? guidesList?.articles?.find((item) => item.slug === guideSlug) : undefined;
     const routeSeo = matchedGuide
@@ -213,7 +213,7 @@ export default function App() {
         <Route path="convert/jpg-to-webp" element={<FormatConverterPage fixedFormat="image/webp" fixedSource="image/jpeg" seoKey="convert/jpg-to-webp" />} />
         <Route path="convert/png-to-webp" element={<FormatConverterPage fixedFormat="image/webp" fixedSource="image/png" seoKey="convert/png-to-webp" />} />
         <Route path="convert/webp-to-png" element={<FormatConverterPage fixedFormat="image/png" fixedSource="image/webp" seoKey="convert/webp-to-png" />} />
-        <Route path="convert/heic-to-jpg" element={<HeicConverterPage fixedFormat="image/jpeg" seoKey="convert/heic-to-jpg" />} />
+        <Route path="convert/heic-to-jpg" element={<Navigate to={{ pathname: `/${locale}/convert-heic/`, search, hash }} replace />} />
         <Route path="convert/heic-to-png" element={<HeicConverterPage fixedFormat="image/png" seoKey="convert/heic-to-png" />} />
         <Route path="convert-heic" element={<HeicConverterPage />} />
         <Route path="compress/jpg" element={<CompressorPage acceptedOnly="image/jpeg" seoKey="compress/jpg" />} />

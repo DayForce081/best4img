@@ -37,7 +37,6 @@ export const STATIC_ROUTES = [
   'convert/jpg-to-webp',
   'convert/png-to-webp',
   'convert/webp-to-png',
-  'convert/heic-to-jpg',
   'convert/heic-to-png',
   'convert-heic',
   'watermark',

@@ -2293,7 +2293,7 @@
       "related": [
         {
           "label": "HEIC to JPG",
-          "href": "convert/heic-to-jpg"
+          "href": "convert-heic"
         },
         {
           "label": "Compress PNG",
