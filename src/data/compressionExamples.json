@@ -1,0 +1,18 @@
+{
+  "cases": {
+    "jpeg": {"original": "/original.jpg", "compressed": "/tiny-compress.jpg", "originalBytes": 1770541, "compressedBytes": 402493, "width": 3024, "height": 1296},
+    "png": {"original": "/text-original.png", "compressed": "/text-compress.png", "originalBytes": 21111, "compressedBytes": 2718, "width": 232, "height": 117}
+  },
+  "copy": {
+    "en": {"trySample":"Try a sample image","loading":"Loading the sample…","error":"Could not load the sample. Please try again.","compare":"Compare this result","examples":"Measured examples"},
+    "es": {"trySample":"Probar una imagen de ejemplo","loading":"Cargando el ejemplo…","error":"No se pudo cargar el ejemplo. Inténtalo de nuevo.","compare":"Comparar este resultado","examples":"Ejemplos medidos"},
+    "fr": {"trySample":"Essayer avec une image","loading":"Chargement de l’exemple…","error":"Impossible de charger l’exemple. Réessayez.","compare":"Comparer ce résultat","examples":"Exemples mesurés"},
+    "de": {"trySample":"Beispielbild ausprobieren","loading":"Beispiel wird geladen…","error":"Beispiel konnte nicht geladen werden. Bitte erneut versuchen.","compare":"Dieses Ergebnis vergleichen","examples":"Gemessene Beispiele"},
+    "it": {"trySample":"Prova un’immagine di esempio","loading":"Caricamento dell’esempio…","error":"Impossibile caricare l’esempio. Riprova.","compare":"Confronta questo risultato","examples":"Esempi misurati"},
+    "pt": {"trySample":"Testar uma imagem de exemplo","loading":"Carregando o exemplo…","error":"Não foi possível carregar o exemplo. Tente novamente.","compare":"Comparar este resultado","examples":"Exemplos medidos"},
+    "ja": {"trySample":"サンプル画像で試す","loading":"サンプルを読み込み中…","error":"サンプルを読み込めませんでした。もう一度お試しください。","compare":"今回の結果を比較","examples":"実測例"},
+    "ko": {"trySample":"샘플 이미지로 테스트","loading":"샘플을 불러오는 중…","error":"샘플을 불러오지 못했습니다. 다시 시도해 주세요.","compare":"이번 결과 비교","examples":"실측 예시"},
+    "zh": {"trySample":"试用样图","loading":"正在加载样图…","error":"样图加载失败，请重试。","compare":"对比本次结果","examples":"实测样例"},
+    "zh-tw": {"trySample":"試用範例圖片","loading":"正在載入範例圖片…","error":"範例圖片載入失敗，請重試。","compare":"比較本次結果","examples":"實測範例"}
+  }
+}

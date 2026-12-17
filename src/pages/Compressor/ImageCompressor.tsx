@@ -44,6 +44,7 @@ interface ImageCompressorProps {
   copy?: PageCopy['compressor'];
   svgOnly?: boolean;
   acceptedOnly?: 'image/jpeg' | 'image/png' | 'image/webp';
+  sample?: { src: string; trySample: string; loading: string; error: string; compare: string; original: string; compressed: string };
 }
 
 export default function ImageCompressor({
@@ -52,11 +53,16 @@ export default function ImageCompressor({
   copy,
   svgOnly = false,
   acceptedOnly,
+  sample,
 }: ImageCompressorProps) {
   const [files, setFiles] = useState<FileEntry[]>([]);
   const [useOptimal, setUseOptimal] = useState(true);
   const [quality, setQuality] = useState(90);
   const [isDragOver, setIsDragOver] = useState(false);
+  const [sampleState, setSampleState] = useState<'idle' | 'loading' | 'error'>('idle');
+  const [sampleFile, setSampleFile] = useState<File>();
+  const loadingSample = useRef(false);
+  const sampleEntry = sampleFile ? files.find((entry) => entry.file === sampleFile) : undefined;
   const workerRef = useRef<Worker | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const progressTimersRef = useRef<Map<string, number>>(new Map());
@@ -253,7 +259,29 @@ export default function ImageCompressor({
 
       return [...prev, ...newEntries];
     });
-  }, [acceptedTypes]);
+  }, [acceptedTypes, copy?.errors]);
+
+  const trySample = async () => {
+    if (!sample || loadingSample.current || files.length >= MAX_FILES || sampleEntry) return;
+    loadingSample.current = true;
+    setSampleState('loading');
+    try {
+      const response = await fetch(sample.src, { mode: 'same-origin' });
+      if (!response.ok || !response.headers.get('content-type')?.startsWith('image/jpeg')) {
+        throw new Error('Sample image not available');
+      }
+      const blob = await response.blob();
+      if (!blob.size || blob.size > MAX_FILE_SIZE) throw new Error('Invalid sample image');
+      const file = new File([blob], 'best4img-sample.jpg', { type: 'image/jpeg' });
+      addFiles([file]);
+      setSampleFile(file);
+      setSampleState('idle');
+    } catch {
+      setSampleState('error');
+    } finally {
+      loadingSample.current = false;
+    }
+  };
 
   // ─── Drag & Drop Handlers ──────────────────────────────────────────
   const handleDragOver = useCallback((e: React.DragEvent) => {
@@ -352,6 +380,21 @@ export default function ImageCompressor({
               copy={{ dropTitle: copy?.dropTitle, dropHint: copy?.dropHint }}
             />
 
+            {sample && (
+              <div className="-mt-2 flex flex-wrap items-center gap-x-4 gap-y-2">
+                <button type="button" onClick={trySample}
+                  disabled={sampleState === 'loading' || Boolean(sampleEntry) || files.length >= MAX_FILES}
+                  className="min-h-11 rounded-lg border border-indigo-200 px-3 text-sm font-semibold text-indigo-800 hover:bg-indigo-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 disabled:opacity-55">
+                  {sample.trySample}
+                </button>
+                {sampleState === 'error' && <p role="alert" className="text-sm text-red-700">{sample.error}</p>}
+                <p role="status" className="text-sm text-slate-700">
+                  {sampleState === 'loading' ? sample.loading
+                    : sampleEntry?.status === 'completed' ? copy?.statuses.completed ?? 'Completed' : ''}
+                </p>
+              </div>
+            )}
+
             {files.length > 0 && (
               <section className="w-full">
                 <div className={isEasy ? 'space-y-3.5' : 'overflow-hidden rounded-xl border border-blue-100/30 bg-white/60 shadow-sm backdrop-blur-md'}>
@@ -369,6 +412,21 @@ export default function ImageCompressor({
                     </table>
                   )}
                 </div>
+
+                {sample && sampleEntry?.compressedUrl && (
+                  <details className="mt-4 rounded-xl border border-slate-200 bg-white p-3">
+                    <summary className="cursor-pointer rounded-md p-2 text-sm font-semibold text-indigo-800">{sample.compare}</summary>
+                    <div className="grid grid-cols-2 gap-3 p-2">
+                      {[{ src: sample.src, label: sample.original }, { src: sampleEntry.compressedUrl, label: sample.compressed }].map(({ src, label }) =>
+                        <figure key={label} className="min-w-0">
+                          <img src={src} alt={label} loading="lazy" width={sampleEntry.width} height={sampleEntry.height}
+                            className="h-auto w-full rounded-md bg-slate-100" />
+                          <figcaption className="mt-2 text-xs font-semibold text-slate-600">{label}</figcaption>
+                        </figure>
+                      )}
+                    </div>
+                  </details>
+                )}
 
                 <div className="mt-8 flex justify-start sm:justify-end">
                   <button

@@ -11,6 +11,20 @@ import { LOCALES, STATIC_ROUTES, locFor } from './generate-sitemap.mjs';
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const dist = path.join(root, 'dist');
+const examples = JSON.parse(fs.readFileSync(path.join(root, 'src/data/compressionExamples.json'), 'utf8'));
+
+function compressionExamplesHtml(route, locale) {
+  if (route !== 'compress') return '';
+  const copy = examples.copy[locale] ?? examples.copy.en;
+  const size = (bytes) => bytes >= 1024 * 1024
+    ? `${(bytes / (1024 * 1024)).toFixed(1)} MiB`
+    : `${(bytes / 1024).toFixed(1)} KiB`;
+  const items = Object.entries(examples.cases).map(([format, sample]) => {
+    const percent = ((1 - sample.compressedBytes / sample.originalBytes) * 100).toFixed(1);
+    return `<li>${format.toUpperCase()} · ${sample.width} × ${sample.height} · ${size(sample.originalBytes)} → ${size(sample.compressedBytes)} (−${percent}%)</li>`;
+  }).join('');
+  return `<section><h2>${escapeHtml(copy.examples)}</h2><ul>${items}</ul></section>`;
+}
 const ORIGIN = 'https://best4img.com';
 
 function hrefLang(locale) {
@@ -108,6 +122,7 @@ function toolSeoHtml(data, route, locale = 'en') {
 <main>
   <h1>${escapeHtml(seoFor(data, route).title.replace(/ \| BEST4IMG$/, ''))}</h1>
   <p>${escapeHtml(seoFor(data, route).description)}</p>
+  ${compressionExamplesHtml(route, locale)}
   ${related ? `<h2>${escapeHtml(block.relatedTitle)}</h2><ul>${related}</ul>` : ''}
 </main>`;
 }

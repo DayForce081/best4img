@@ -1,13 +1,22 @@
 import { useState, useRef } from 'react';
 import { useOutletContext } from 'react-router-dom';
 import ImageCompressor from './ImageCompressor';
+import examples from '../../data/compressionExamples.json';
+
+type Example = typeof examples.cases.jpeg;
+const formatExampleBytes = (bytes: number) => bytes >= 1024 * 1024
+  ? `${(bytes / (1024 * 1024)).toFixed(1)} MiB`
+  : `${(bytes / 1024).toFixed(1)} KiB`;
+const reduction = (example: Example) =>
+  ((1 - example.compressedBytes / example.originalBytes) * 100).toFixed(1);
 import type { Locale, PageCopy } from '../../i18n';
 import ToolSeoSection from '../../components/ToolSeoSection';
 import { useLocaleSection } from '../../localization';
 
 function ImageCompare({
-  originalSrc = '/original.jpg',
-  compressedSrc = '/tiny-compress.jpg',
+  originalSrc = examples.cases.jpeg.original,
+  compressedSrc = examples.cases.jpeg.compressed,
+  measurement,
   showLabels = true,
   defaultZoom = 1,
   cornerLabel = '',
@@ -20,6 +29,7 @@ function ImageCompare({
 }: {
   originalSrc?: string;
   compressedSrc?: string;
+  measurement?: Example;
   showLabels?: boolean;
   defaultZoom?: number;
   cornerLabel?: string;
@@ -170,7 +180,7 @@ function ImageCompare({
                     {copy.before}
                   </div>
                   <div className="text-lg font-bold">
-                    1.7 MB <span className="ml-1 text-sm font-medium opacity-50">3024 x 1296</span>
+                    {measurement && <>{formatExampleBytes(measurement.originalBytes)} <span className="ml-1 text-sm font-medium opacity-75">{measurement.width} × {measurement.height}</span></>}
                   </div>
                 </div>
               </div>
@@ -181,7 +191,7 @@ function ImageCompare({
                     {copy.after}
                   </div>
                   <div className="text-lg font-bold">
-                    393 KB <span className="ml-1 font-extrabold text-emerald-400">(-77%)</span>
+                    {measurement && <>{formatExampleBytes(measurement.compressedBytes)} <span className="ml-1 font-extrabold text-emerald-300">(−{reduction(measurement)}%)</span></>}
                   </div>
                 </div>
               </div>
@@ -200,7 +210,9 @@ export default function CompressorPage({
   acceptedOnly?: 'image/jpeg' | 'image/png' | 'image/webp';
   seoKey?: string;
 } = {}) {
-  const { copy } = useOutletContext<{ copy: PageCopy; locale: Locale }>();
+  const { copy, locale } = useOutletContext<{ copy: PageCopy; locale: Locale }>();
+  const sampleCopy = examples.copy[locale as keyof typeof examples.copy] ?? examples.copy.en;
+  const showSample = seoKey === 'compress' && !acceptedOnly;
   const preset = useLocaleSection<Record<string, { title: string; subtitle: string; drop?: string; hint?: string }> | string>('compressPresets');
   const formatKey = acceptedOnly === 'image/jpeg' ? 'jpg' : acceptedOnly === 'image/png' ? 'png' : acceptedOnly === 'image/webp' ? 'webp' : null;
   const presetCopy = formatKey && typeof preset === 'object' ? preset[formatKey] : undefined;
@@ -229,7 +241,8 @@ export default function CompressorPage({
             </p>
           </div>
           <div className="w-full">
-            <ImageCompressor variant="easy" showHero={false} copy={compressorCopy} acceptedOnly={acceptedOnly} />
+            <ImageCompressor variant="easy" showHero={false} copy={compressorCopy} acceptedOnly={acceptedOnly}
+              sample={showSample ? { src: examples.cases.jpeg.original, ...sampleCopy, original: copy.compare.original, compressed: copy.compare.compressed } : undefined} />
           </div>
         </div>
       </section>
@@ -264,8 +277,8 @@ export default function CompressorPage({
                   </p>
 
                   <ImageCompare
-                    originalSrc="/text-original.png"
-                    compressedSrc="/text-compress.png"
+                    originalSrc={examples.cases.png.original}
+                    compressedSrc={examples.cases.png.compressed}
                     showLabels={true}
                     defaultZoom={3}
                     cornerLabel="300%"
@@ -309,11 +322,19 @@ export default function CompressorPage({
                 </div>
                 <div className="group/bleed relative mt-4 w-full">
                   <div className="bleed-container flex flex-col items-center justify-center">
-                    <ImageCompare copy={copy.compare} containerClassName="h-[550px]" />
+                    <ImageCompare copy={copy.compare} measurement={examples.cases.jpeg} containerClassName="h-[550px]" />
                   </div>
                 </div>
               </div>
             </section>
+
+            {showSample && <section className="mx-auto mb-16 max-w-2xl rounded-xl border border-slate-200 bg-white p-5">
+              <h2 className="mb-3 font-semibold text-slate-900">{sampleCopy.examples}</h2>
+              <ul className="space-y-2 text-sm text-slate-700">
+                {Object.entries(examples.cases).map(([format, result]) =>
+                  <li key={format}>{format.toUpperCase()} · {result.width} × {result.height} · {formatExampleBytes(result.originalBytes)} → {formatExampleBytes(result.compressedBytes)} (−{reduction(result)}%)</li>)}
+              </ul>
+            </section>}
 
             <section className="mb-20">
               <div className="mb-12 text-center">
